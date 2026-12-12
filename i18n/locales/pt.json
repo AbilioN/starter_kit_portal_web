@@ -1,0 +1,318 @@
+{
+  "app": {
+    "name": "Portal"
+  },
+  "nav": {
+    "directory": "Diretório",
+    "myBusinesses": "Os meus negócios",
+    "account": "Conta",
+    "language": "Idioma"
+  },
+  "common": {
+    "save": "Guardar",
+    "saved": "Guardado.",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "delete": "Remover",
+    "retry": "Tentar de novo",
+    "continue": "Continuar"
+  },
+  "auth": {
+    "signIn": "Entrar",
+    "signOut": "Sair",
+    "signInTitle": "Bem-vindo de volta",
+    "signInSubtitle": "Entre para ver os seus negócios e eventos.",
+    "registerTitle": "Crie a sua conta",
+    "registerSubtitle": "Uma conta para todos os negócios com que trabalha.",
+    "createAccount": "Criar uma conta",
+    "noAccount": "Novo por aqui?",
+    "haveAccount": "Já tem uma conta?",
+    "signInInstead": "Entrar com essa conta",
+    "name": "O seu nome",
+    "email": "E-mail",
+    "password": "Senha",
+    "newPassword": "Nova senha",
+    "passwordMin": "Pelo menos 8 caracteres.",
+    "code": "Código",
+    "codeHint": "Os 6 dígitos que lhe enviámos por e-mail.",
+    "forgotLink": "Esqueceu a senha?",
+    "backToSignIn": "Voltar a entrar",
+    "sessionExpired": "A sua sessão terminou. Entre novamente.",
+    "verify": {
+      "title": "Confira o seu e-mail",
+      "subtitle": "Escreva o código que lhe enviámos para confirmar o endereço.",
+      "sent": "Enviámos um código de 6 dígitos para {email}. É válido durante 15 minutos.",
+      "submit": "Confirmar",
+      "resend": "Enviar um novo código",
+      "resendIn": "Enviar um novo código daqui a {s} s",
+      "done": "O seu e-mail está confirmado.",
+      "banner": "Confirme o seu endereço de e-mail para enviar mensagens aos negócios.",
+      "bannerAction": "Confirmar o meu e-mail"
+    },
+    "forgot": {
+      "title": "Esqueceu a senha?",
+      "subtitle": "Indique o seu e-mail e enviamos-lhe um código para escolher uma nova.",
+      "submit": "Enviar um código"
+    },
+    "reset": {
+      "title": "Escolha uma nova senha",
+      "subtitle": "Se {email} tiver uma conta, o código está a caminho.",
+      "submit": "Mudar a senha",
+      "done": "Senha alterada. Entre com a nova senha.",
+      "again": "Não recebeu o código? Peça outro"
+    }
+  },
+  "directory": {
+    "title": "Encontre um negócio",
+    "subtitle": "Espaços, organizadores e produtores que recebem novos clientes.",
+    "search": "Procure por nome, cidade ou atividade",
+    "allKinds": "Todos",
+    "empty": "Ainda não há negócios no diretório.",
+    "noMatch": "Nenhum negócio corresponde à pesquisa.",
+    "back": "Diretório",
+    "notListed": "Este negócio não está no diretório.",
+    "inquiry": {
+      "title": "Enviar uma mensagem",
+      "message": "A sua mensagem",
+      "placeholder": "Fale do seu evento: a data, quantos convidados, o que tem em mente…",
+      "phone": "Telefone (opcional)",
+      "send": "Enviar mensagem",
+      "sent": "Mensagem enviada. {name} vai responder-lhe.",
+      "sentToast": "Mensagem enviada.",
+      "signInFirst": "Entre ou crie uma conta para enviar uma mensagem a {name}.",
+      "verifyFirst": "Confirme o seu endereço de e-mail ({email}) antes de enviar uma mensagem.",
+      "alreadySent": "Já escreveu a este negócio. Pode enviar outra mensagem.",
+      "alreadyClient": "É cliente de {name}."
+    }
+  },
+  "kinds": {
+    "weddings": "Casamentos",
+    "corporate_events": "Eventos corporativos",
+    "concerts": "Concertos",
+    "venues": "Espaços",
+    "other": "Outros"
+  },
+  "businesses": {
+    "title": "Os meus negócios",
+    "subtitle": "Os negócios a quem escreveu e aqueles de que é cliente.",
+    "open": "Abrir",
+    "empty": "Ainda não contactou nenhum negócio.",
+    "browse": "Ver o diretório",
+    "haveInvitation": "Tenho um convite",
+    "invitationHint": "Cole o código do convite que recebeu por e-mail, ou o link completo.",
+    "invitationCode": "Código do convite",
+    "level": {
+      "client": "Cliente",
+      "interested": "Pedido enviado",
+      "ended": "Acesso terminado"
+    },
+    "explain": {
+      "client": "Os seus eventos, convidados e lugares com {name}.",
+      "interested": "{name} recebeu a sua mensagem e vai responder-lhe.",
+      "ended": "O seu acesso a {name} terminou."
+    }
+  },
+  "business": {
+    "notClientTitle": "Ainda não está aberto",
+    "notClientBody": "{name} abre o seu portal quando se tornar cliente. Até lá, responde às suas mensagens por e-mail.",
+    "endedTitle": "Acesso terminado",
+    "endedBody": "Este negócio fechou o seu acesso ao portal."
+  },
+  "invite": {
+    "lead": "{name} convida-o para o portal de clientes.",
+    "for": "Convite para {email}",
+    "accept": "Aceitar o convite",
+    "signInFirst": "Entre ou crie uma conta para o aceitar.",
+    "haveAccount": "Já tenho uma conta",
+    "otherEmail": "Entrou como {email}. O convite fica ligado a esta conta.",
+    "accepted": "Convite aceite. {name} vai abrir o seu portal em breve.",
+    "acceptedClient": "Bem-vindo a {name}.",
+    "expired": "Este convite expirou. Peça a {name} que lhe envie outro.",
+    "used": "Este convite já foi aceite.",
+    "missing": "Este convite não existe. Confira o link do seu e-mail."
+  },
+  "account": {
+    "title": "A minha conta",
+    "verified": "Confirmado",
+    "notVerified": "Ainda não confirmado",
+    "language": "Idioma",
+    "languageHint": "Do portal e dos e-mails que lhe enviamos.",
+    "changePassword": "Mudar a senha"
+  },
+  "home": {
+    "welcome": "Olá, {name}",
+    "events": "Os seus eventos",
+    "seeAll": "Ver todos",
+    "noEvents": "Ainda sem eventos.",
+    "empty": "Ainda não há nada para mostrar.",
+    "back": "Início"
+  },
+  "event": {
+    "untitled": "Evento",
+    "missing": "Este evento não existe ou não é seu.",
+    "closed": "Este evento está fechado a alterações.",
+    "noPlan": "Esta reserva não tem planta.",
+    "capacity": "{n} lugares",
+    "guestCount": "sem convidados | 1 convidado | {n} convidados",
+    "seatedOf": "{seated} de {capacity} sentados",
+    "holdUntil": "Reservado para si até {at}",
+    "state": {
+      "held": "Reservado",
+      "confirmed": "Confirmado"
+    },
+    "tabs": {
+      "plan": "Planta",
+      "guests": "Convidados",
+      "seating": "Lugares"
+    }
+  },
+  "plan": {
+    "zoomIn": "Aproximar",
+    "zoomOut": "Afastar",
+    "fit": "Ver a sala inteira",
+    "rearrange": "Reorganizar o mobiliário",
+    "readonly": "O mobiliário é organizado pelo espaço.",
+    "soldSeat": "Esta alteração remove lugares vendidos ({seats}). Mantenha-os na planta.",
+    "extras": {
+      "title": "Extras",
+      "total": "Total",
+      "hint": "Itens pagos nesta planta, tal como foi guardada."
+    },
+    "unseat": {
+      "title": "Convidados perdem o lugar",
+      "body": "Um convidado está sentado num lugar que esta alteração remove. | {count} convidados estão sentados em lugares que esta alteração remove.",
+      "keep": "Continuar a editar",
+      "confirm": "Guardar e tirá-los do lugar",
+      "kept": "Não guardado: nenhum convidado perdeu o lugar."
+    },
+    "editor": {
+      "add": "Adicionar",
+      "undo": "Desfazer",
+      "redo": "Refazer",
+      "rotate": "Rodar",
+      "remove": "Remover",
+      "done": "Concluir",
+      "unsaved": "Por guardar",
+      "saved": "Planta guardada.",
+      "hint": "Toque numa peça para a selecionar · arraste para a mover · use dois dedos para aproximar",
+      "selectedCount": "{n} selecionados",
+      "paletteTitle": "Adicionar mobiliário",
+      "paletteFilter": "Procurar",
+      "paletteEmpty": "Nada corresponde.",
+      "discardConfirm": "Descartar as alterações por guardar?",
+      "unsavedConfirm": "Esta planta tem alterações por guardar. Sair mesmo assim?",
+      "conflictTitle": "Alguém guardou entretanto",
+      "conflictBy": "{name} guardou uma versão mais recente às {at}.",
+      "conflictUnknown": "Foi guardada uma versão mais recente enquanto editava.",
+      "conflictHint": "Recarregue para a ver (as suas alterações por guardar perdem-se), ou continue a editar e anote primeiro o que precisa.",
+      "keepEditing": "Continuar a editar",
+      "reload": "Recarregar"
+    },
+    "categories": {
+      "table": "Mesas",
+      "row": "Filas de lugares",
+      "seating": "Assentos",
+      "shape": "Formas",
+      "structure": "Estrutura",
+      "zone": "Zonas",
+      "service": "Serviço",
+      "decor": "Decoração",
+      "marker": "Marcadores",
+      "annotation": "Anotações",
+      "other": "Outros"
+    }
+  },
+  "guests": {
+    "title": "Convidados",
+    "counter": "{guests} convidados · {seated} sentados",
+    "add": "Adicionar convidado",
+    "edit": "Editar convidado",
+    "paste": "Colar uma lista",
+    "search": "Procurar um convidado ou um grupo",
+    "none": "Ainda sem convidados.",
+    "noMatch": "Nenhum convidado corresponde.",
+    "name": "Nome",
+    "group": "Grupo",
+    "groupHint": "Uma família ou um grupo de amigos, para os sentar juntos.",
+    "tagsLabel": "Necessidades",
+    "allergy": "Alergias e dieta",
+    "allergyHint": "Partilhado com a equipa do espaço, para a cozinha se preparar.",
+    "rsvpLabel": "Resposta",
+    "pasteTitle": "Colar uma lista de convidados",
+    "pasteField": "Nomes",
+    "pasteHint": "Um nome por linha.",
+    "pasteGroup": "Grupo para todos (opcional)",
+    "pasteCount": "{n} nome | {n} nomes",
+    "pasteAdd": "Adicionar convidados",
+    "added": "{n} convidado adicionado. | {n} convidados adicionados.",
+    "tooMany": "No máximo {max} nomes de cada vez.",
+    "removed": "Convidado removido.",
+    "deleteTitle": "Remover este convidado?",
+    "deleteBody": "{name} sai da lista de convidados e o seu lugar fica livre.",
+    "tags": {
+      "child": "Criança",
+      "vegetarian": "Vegetariano",
+      "vegan": "Vegano",
+      "accessible_seat": "Lugar acessível",
+      "high_chair": "Cadeira de bebé"
+    },
+    "rsvp": {
+      "pending": "Sem resposta",
+      "yes": "Vai",
+      "no": "Não vai"
+    }
+  },
+  "seating": {
+    "seatLabel": "Lugar {seat}",
+    "guest": "Convidado",
+    "seatHere": "Sentar aqui",
+    "empty": "Libertar o lugar",
+    "emptied": "Lugar libertado.",
+    "seatedAt": "{name} fica no lugar {seat}.",
+    "notSeated": "Sem lugar",
+    "seatAction": "Sentar…",
+    "seatTitle": "Sentar {name}",
+    "seatLabelField": "Etiqueta do lugar",
+    "seatLabelHint": "Como a planta a mostra: C12 numa fila, 7 · 4 na mesa 7.",
+    "onlyUnseated": "Só convidados sem lugar",
+    "noGuests": "Adicione primeiro convidados no separador Convidados.",
+    "tapHint": "Toque num lugar para escolher quem se senta nele.",
+    "takenHint": "Este lugar está ocupado.",
+    "takenSeat": "O lugar {seat} está ocupado.",
+    "unknown": "Nenhum lugar tem a etiqueta {labels}.",
+    "ambiguous": "Vários lugares respondem a {labels}. Toque no lugar na planta.",
+    "oneSeat": "Escreva a etiqueta de um lugar.",
+    "legend": {
+      "free": "Livre",
+      "mine": "Meu convidado",
+      "taken": "Ocupado"
+    }
+  },
+  "errors": {
+    "generic": "Algo correu mal. Tente de novo.",
+    "network": "Sem ligação. Verifique a internet e tente de novo.",
+    "timeout": "O servidor demorou demasiado a responder. Tente de novo.",
+    "server": "O servidor teve um problema. Tente de novo daqui a pouco.",
+    "not_found": "Não encontrado.",
+    "unauthenticated": "Entre na sua conta.",
+    "session_expired": "A sua sessão terminou. Entre novamente.",
+    "invalid_credentials": "E-mail ou senha errados.",
+    "email_taken": "Já existe uma conta com este e-mail.",
+    "invalid_code": "O código não está certo ou expirou. Peça um novo.",
+    "email_not_verified": "Confirme primeiro o seu endereço de e-mail.",
+    "not_a_client": "Não é cliente deste negócio.",
+    "invitation_expired": "Este convite expirou.",
+    "invitation_used": "Este convite já foi aceite por outra pessoa.",
+    "released": "Este evento está fechado: já não pode ser alterado.",
+    "seat_taken": "Esse lugar já está ocupado.",
+    "not_adaptable": "O mobiliário deste espaço não pode ser reorganizado.",
+    "too_many_requests": "Demasiadas tentativas. Aguarde um pouco e tente de novo.",
+    "validation_failed": "Alguns campos não estão certos. Confira-os e tente de novo.",
+    "business_not_found": "Este negócio não está no diretório.",
+    "invitation_not_found": "Este convite não existe.",
+    "crm_unavailable": "Não foi possível contactar o negócio agora. Tente de novo daqui a pouco.",
+    "crm_rejected": "O negócio não conseguiu receber este pedido. Tente de novo mais tarde.",
+    "contact_linked": "Este convite já está ligado a outra conta.",
+    "account_linked": "A sua conta já está ligada a outro contacto deste negócio. Peça-lhes que verifiquem."
+  }
+}

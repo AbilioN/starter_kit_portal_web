@@ -1,0 +1,318 @@
+{
+  "app": {
+    "name": "Portal"
+  },
+  "nav": {
+    "directory": "Directorio",
+    "myBusinesses": "Mis empresas",
+    "account": "Cuenta",
+    "language": "Idioma"
+  },
+  "common": {
+    "save": "Guardar",
+    "saved": "Guardado.",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "delete": "Eliminar",
+    "retry": "Reintentar",
+    "continue": "Continuar"
+  },
+  "auth": {
+    "signIn": "Iniciar sesión",
+    "signOut": "Cerrar sesión",
+    "signInTitle": "Hola de nuevo",
+    "signInSubtitle": "Inicia sesión para ver tus empresas y eventos.",
+    "registerTitle": "Crea tu cuenta",
+    "registerSubtitle": "Una sola cuenta para todas las empresas con las que trabajas.",
+    "createAccount": "Crear una cuenta",
+    "noAccount": "¿Eres nuevo?",
+    "haveAccount": "¿Ya tienes una cuenta?",
+    "signInInstead": "Inicia sesión con ella",
+    "name": "Tu nombre",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "newPassword": "Nueva contraseña",
+    "passwordMin": "Al menos 8 caracteres.",
+    "code": "Código",
+    "codeHint": "Los 6 dígitos que te enviamos por correo.",
+    "forgotLink": "¿Olvidaste tu contraseña?",
+    "backToSignIn": "Volver a iniciar sesión",
+    "sessionExpired": "Tu sesión ha terminado. Vuelve a iniciar sesión.",
+    "verify": {
+      "title": "Revisa tu correo",
+      "subtitle": "Escribe el código que te enviamos para confirmar tu dirección.",
+      "sent": "Enviamos un código de 6 dígitos a {email}. Es válido durante 15 minutos.",
+      "submit": "Confirmar",
+      "resend": "Enviar un código nuevo",
+      "resendIn": "Enviar un código nuevo en {s} s",
+      "done": "Tu correo está confirmado.",
+      "banner": "Confirma tu dirección de correo para enviar mensajes a las empresas.",
+      "bannerAction": "Confirmar mi correo"
+    },
+    "forgot": {
+      "title": "¿Olvidaste tu contraseña?",
+      "subtitle": "Indícanos tu correo y te enviaremos un código para elegir una nueva.",
+      "submit": "Enviarme un código"
+    },
+    "reset": {
+      "title": "Elige una nueva contraseña",
+      "subtitle": "Si {email} tiene una cuenta, el código va en camino.",
+      "submit": "Cambiar la contraseña",
+      "done": "Contraseña cambiada. Inicia sesión con la nueva.",
+      "again": "¿No te llegó el código? Pide otro"
+    }
+  },
+  "directory": {
+    "title": "Encuentra una empresa",
+    "subtitle": "Espacios, organizadores y productores que reciben nuevos clientes.",
+    "search": "Busca por nombre, ciudad o actividad",
+    "allKinds": "Todas",
+    "empty": "Todavía no hay empresas en el directorio.",
+    "noMatch": "Ninguna empresa coincide con tu búsqueda.",
+    "back": "Directorio",
+    "notListed": "Esta empresa no está en el directorio.",
+    "inquiry": {
+      "title": "Enviar un mensaje",
+      "message": "Tu mensaje",
+      "placeholder": "Cuéntales sobre tu evento: la fecha, cuántos invitados, qué tienes en mente…",
+      "phone": "Teléfono (opcional)",
+      "send": "Enviar mensaje",
+      "sent": "Mensaje enviado. {name} te responderá.",
+      "sentToast": "Mensaje enviado.",
+      "signInFirst": "Inicia sesión o crea una cuenta para escribir a {name}.",
+      "verifyFirst": "Confirma tu dirección de correo ({email}) antes de enviar un mensaje.",
+      "alreadySent": "Ya escribiste a esta empresa. Puedes enviar otro mensaje.",
+      "alreadyClient": "Eres cliente de {name}."
+    }
+  },
+  "kinds": {
+    "weddings": "Bodas",
+    "corporate_events": "Eventos corporativos",
+    "concerts": "Conciertos",
+    "venues": "Espacios",
+    "other": "Otros"
+  },
+  "businesses": {
+    "title": "Mis empresas",
+    "subtitle": "Las empresas a las que escribiste y aquellas de las que eres cliente.",
+    "open": "Abrir",
+    "empty": "Todavía no has contactado con ninguna empresa.",
+    "browse": "Ver el directorio",
+    "haveInvitation": "Tengo una invitación",
+    "invitationHint": "Pega el código de la invitación que recibiste por correo, o el enlace completo.",
+    "invitationCode": "Código de invitación",
+    "level": {
+      "client": "Cliente",
+      "interested": "Solicitud enviada",
+      "ended": "Acceso finalizado"
+    },
+    "explain": {
+      "client": "Tus eventos, invitados y asientos con {name}.",
+      "interested": "{name} recibió tu mensaje y te responderá.",
+      "ended": "Tu acceso a {name} ha finalizado."
+    }
+  },
+  "business": {
+    "notClientTitle": "Todavía no está abierto",
+    "notClientBody": "{name} abre tu portal cuando pasas a ser su cliente. Mientras tanto, responde a tus mensajes por correo.",
+    "endedTitle": "Acceso finalizado",
+    "endedBody": "Esta empresa ha cerrado tu acceso a su portal."
+  },
+  "invite": {
+    "lead": "{name} te invita a su portal de clientes.",
+    "for": "Invitación para {email}",
+    "accept": "Aceptar la invitación",
+    "signInFirst": "Inicia sesión o crea una cuenta para aceptarla.",
+    "haveAccount": "Ya tengo una cuenta",
+    "otherEmail": "Has iniciado sesión como {email}. La invitación se vinculará a esta cuenta.",
+    "accepted": "Invitación aceptada. {name} abrirá tu portal pronto.",
+    "acceptedClient": "Te damos la bienvenida a {name}.",
+    "expired": "Esta invitación ha caducado. Pide a {name} que te envíe otra.",
+    "used": "Esta invitación ya fue aceptada.",
+    "missing": "Esta invitación no existe. Revisa el enlace de tu correo."
+  },
+  "account": {
+    "title": "Mi cuenta",
+    "verified": "Confirmado",
+    "notVerified": "Aún sin confirmar",
+    "language": "Idioma",
+    "languageHint": "Del portal y de los correos que te enviamos.",
+    "changePassword": "Cambiar mi contraseña"
+  },
+  "home": {
+    "welcome": "Hola, {name}",
+    "events": "Tus eventos",
+    "seeAll": "Ver todos",
+    "noEvents": "Todavía no hay eventos.",
+    "empty": "Todavía no hay nada que mostrar.",
+    "back": "Inicio"
+  },
+  "event": {
+    "untitled": "Evento",
+    "missing": "Este evento no existe o no es tuyo.",
+    "closed": "Este evento está cerrado a cambios.",
+    "noPlan": "Esta reserva no tiene plano.",
+    "capacity": "{n} asientos",
+    "guestCount": "sin invitados | 1 invitado | {n} invitados",
+    "seatedOf": "{seated} de {capacity} sentados",
+    "holdUntil": "Reservado para ti hasta {at}",
+    "state": {
+      "held": "Reservado",
+      "confirmed": "Confirmado"
+    },
+    "tabs": {
+      "plan": "Plano",
+      "guests": "Invitados",
+      "seating": "Asientos"
+    }
+  },
+  "plan": {
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "fit": "Ver toda la sala",
+    "rearrange": "Reorganizar el mobiliario",
+    "readonly": "El espacio organiza el mobiliario.",
+    "soldSeat": "Este cambio elimina asientos vendidos ({seats}). Mantenlos en el plano.",
+    "extras": {
+      "title": "Extras",
+      "total": "Total",
+      "hint": "Artículos de pago de este plano, tal como se guardó."
+    },
+    "unseat": {
+      "title": "Hay invitados que pierden su asiento",
+      "body": "Un invitado está sentado en un asiento que este cambio elimina. | {count} invitados están sentados en asientos que este cambio elimina.",
+      "keep": "Seguir editando",
+      "confirm": "Guardar y quitarles el asiento",
+      "kept": "No guardado: nadie perdió su asiento."
+    },
+    "editor": {
+      "add": "Añadir",
+      "undo": "Deshacer",
+      "redo": "Rehacer",
+      "rotate": "Girar",
+      "remove": "Quitar",
+      "done": "Terminar",
+      "unsaved": "Sin guardar",
+      "saved": "Plano guardado.",
+      "hint": "Toca una pieza para seleccionarla · arrástrala para moverla · usa dos dedos para acercar",
+      "selectedCount": "{n} seleccionados",
+      "paletteTitle": "Añadir mobiliario",
+      "paletteFilter": "Buscar",
+      "paletteEmpty": "No hay coincidencias.",
+      "discardConfirm": "¿Descartar los cambios sin guardar?",
+      "unsavedConfirm": "Este plano tiene cambios sin guardar. ¿Salir de todos modos?",
+      "conflictTitle": "Alguien guardó mientras tanto",
+      "conflictBy": "{name} guardó una versión más reciente a las {at}.",
+      "conflictUnknown": "Se guardó una versión más reciente mientras editabas.",
+      "conflictHint": "Recarga para verla (pierdes los cambios sin guardar), o sigue editando y anota antes lo que necesites.",
+      "keepEditing": "Seguir editando",
+      "reload": "Recargar"
+    },
+    "categories": {
+      "table": "Mesas",
+      "row": "Filas de asientos",
+      "seating": "Asientos",
+      "shape": "Formas",
+      "structure": "Estructura",
+      "zone": "Zonas",
+      "service": "Servicio",
+      "decor": "Decoración",
+      "marker": "Marcadores",
+      "annotation": "Anotaciones",
+      "other": "Otros"
+    }
+  },
+  "guests": {
+    "title": "Invitados",
+    "counter": "{guests} invitados · {seated} sentados",
+    "add": "Añadir invitado",
+    "edit": "Editar invitado",
+    "paste": "Pegar una lista",
+    "search": "Buscar un invitado o un grupo",
+    "none": "Todavía no hay invitados.",
+    "noMatch": "Ningún invitado coincide.",
+    "name": "Nombre",
+    "group": "Grupo",
+    "groupHint": "Una familia o un grupo de amigos, para sentarlos juntos.",
+    "tagsLabel": "Necesidades",
+    "allergy": "Alergias y dieta",
+    "allergyHint": "Se comparte con el equipo del espacio para que la cocina lo tenga en cuenta.",
+    "rsvpLabel": "Respuesta",
+    "pasteTitle": "Pegar una lista de invitados",
+    "pasteField": "Nombres",
+    "pasteHint": "Un nombre por línea.",
+    "pasteGroup": "Grupo para todos (opcional)",
+    "pasteCount": "{n} nombre | {n} nombres",
+    "pasteAdd": "Añadir invitados",
+    "added": "{n} invitado añadido. | {n} invitados añadidos.",
+    "tooMany": "Como máximo {max} nombres cada vez.",
+    "removed": "Invitado eliminado.",
+    "deleteTitle": "¿Eliminar este invitado?",
+    "deleteBody": "{name} sale de la lista de invitados y su asiento queda libre.",
+    "tags": {
+      "child": "Niño",
+      "vegetarian": "Vegetariano",
+      "vegan": "Vegano",
+      "accessible_seat": "Asiento accesible",
+      "high_chair": "Trona"
+    },
+    "rsvp": {
+      "pending": "Sin respuesta",
+      "yes": "Asiste",
+      "no": "No asiste"
+    }
+  },
+  "seating": {
+    "seatLabel": "Asiento {seat}",
+    "guest": "Invitado",
+    "seatHere": "Sentar aquí",
+    "empty": "Liberar el asiento",
+    "emptied": "Asiento liberado.",
+    "seatedAt": "{name} se sienta en {seat}.",
+    "notSeated": "Sin asiento",
+    "seatAction": "Sentar…",
+    "seatTitle": "Sentar a {name}",
+    "seatLabelField": "Etiqueta del asiento",
+    "seatLabelHint": "Como la muestra el plano: C12 en una fila, 7 · 4 en la mesa 7.",
+    "onlyUnseated": "Solo invitados sin asiento",
+    "noGuests": "Añade primero invitados en la pestaña Invitados.",
+    "tapHint": "Toca un asiento para elegir quién se sienta en él.",
+    "takenHint": "Este asiento está ocupado.",
+    "takenSeat": "El asiento {seat} está ocupado.",
+    "unknown": "Ningún asiento tiene la etiqueta {labels}.",
+    "ambiguous": "Varios asientos responden a {labels}. Toca el asiento en el plano.",
+    "oneSeat": "Escribe la etiqueta de un asiento.",
+    "legend": {
+      "free": "Libre",
+      "mine": "Mi invitado",
+      "taken": "Ocupado"
+    }
+  },
+  "errors": {
+    "generic": "Algo salió mal. Inténtalo de nuevo.",
+    "network": "Sin conexión. Revisa tu internet e inténtalo de nuevo.",
+    "timeout": "El servidor tardó demasiado en responder. Inténtalo de nuevo.",
+    "server": "El servidor tuvo un problema. Inténtalo de nuevo en un momento.",
+    "not_found": "No encontrado.",
+    "unauthenticated": "Inicia sesión.",
+    "session_expired": "Tu sesión ha terminado. Vuelve a iniciar sesión.",
+    "invalid_credentials": "Correo o contraseña incorrectos.",
+    "email_taken": "Ya existe una cuenta con este correo.",
+    "invalid_code": "El código no es correcto o ha caducado. Pide uno nuevo.",
+    "email_not_verified": "Confirma primero tu dirección de correo.",
+    "not_a_client": "No eres cliente de esta empresa.",
+    "invitation_expired": "Esta invitación ha caducado.",
+    "invitation_used": "Otra persona ya aceptó esta invitación.",
+    "released": "Este evento está cerrado: ya no se puede cambiar.",
+    "seat_taken": "Ese asiento ya está ocupado.",
+    "not_adaptable": "El mobiliario de este espacio no se puede reorganizar.",
+    "too_many_requests": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
+    "validation_failed": "Algunos campos no son correctos. Revísalos e inténtalo de nuevo.",
+    "business_not_found": "Esta empresa no está en el directorio.",
+    "invitation_not_found": "Esta invitación no existe.",
+    "crm_unavailable": "No se puede contactar con la empresa ahora. Inténtalo de nuevo en un momento.",
+    "crm_rejected": "La empresa no pudo aceptar esta solicitud. Inténtalo de nuevo más tarde.",
+    "contact_linked": "Esta invitación ya está vinculada a otra cuenta.",
+    "account_linked": "Tu cuenta ya está vinculada a otro contacto de esta empresa. Pídeles que lo revisen."
+  }
+}

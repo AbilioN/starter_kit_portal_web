@@ -1,0 +1,318 @@
+{
+  "app": {
+    "name": "Portail"
+  },
+  "nav": {
+    "directory": "Annuaire",
+    "myBusinesses": "Mes prestataires",
+    "account": "Compte",
+    "language": "Langue"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "saved": "Enregistré.",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "delete": "Supprimer",
+    "retry": "Réessayer",
+    "continue": "Continuer"
+  },
+  "auth": {
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "signInTitle": "Bon retour",
+    "signInSubtitle": "Connectez-vous pour voir vos prestataires et vos événements.",
+    "registerTitle": "Créez votre compte",
+    "registerSubtitle": "Un seul compte pour tous les prestataires avec qui vous travaillez.",
+    "createAccount": "Créer un compte",
+    "noAccount": "Nouveau ici ?",
+    "haveAccount": "Vous avez déjà un compte ?",
+    "signInInstead": "Se connecter avec ce compte",
+    "name": "Votre nom",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "passwordMin": "Au moins 8 caractères.",
+    "code": "Code",
+    "codeHint": "Les 6 chiffres que nous vous avons envoyés par e-mail.",
+    "forgotLink": "Mot de passe oublié ?",
+    "backToSignIn": "Retour à la connexion",
+    "sessionExpired": "Votre session a pris fin. Reconnectez-vous.",
+    "verify": {
+      "title": "Consultez vos e-mails",
+      "subtitle": "Saisissez le code que nous vous avons envoyé pour confirmer votre adresse.",
+      "sent": "Nous avons envoyé un code à 6 chiffres à {email}. Il est valable 15 minutes.",
+      "submit": "Confirmer",
+      "resend": "Envoyer un nouveau code",
+      "resendIn": "Nouveau code dans {s} s",
+      "done": "Votre e-mail est confirmé.",
+      "banner": "Confirmez votre adresse e-mail pour écrire aux prestataires.",
+      "bannerAction": "Confirmer mon e-mail"
+    },
+    "forgot": {
+      "title": "Mot de passe oublié ?",
+      "subtitle": "Indiquez votre e-mail et nous vous enverrons un code pour en choisir un nouveau.",
+      "submit": "M'envoyer un code"
+    },
+    "reset": {
+      "title": "Choisissez un nouveau mot de passe",
+      "subtitle": "Si {email} a un compte, un code est en route.",
+      "submit": "Changer le mot de passe",
+      "done": "Mot de passe changé. Connectez-vous avec le nouveau.",
+      "again": "Pas reçu de code ? En demander un autre"
+    }
+  },
+  "directory": {
+    "title": "Trouver un prestataire",
+    "subtitle": "Lieux, organisateurs et producteurs qui accueillent de nouveaux clients.",
+    "search": "Cherchez par nom, ville ou activité",
+    "allKinds": "Tous",
+    "empty": "Aucun prestataire n'est encore dans l'annuaire.",
+    "noMatch": "Aucun prestataire ne correspond à votre recherche.",
+    "back": "Annuaire",
+    "notListed": "Ce prestataire n'est pas dans l'annuaire.",
+    "inquiry": {
+      "title": "Envoyer un message",
+      "message": "Votre message",
+      "placeholder": "Parlez-leur de votre événement : la date, le nombre d'invités, ce que vous imaginez…",
+      "phone": "Téléphone (facultatif)",
+      "send": "Envoyer le message",
+      "sent": "Message envoyé. {name} vous répondra.",
+      "sentToast": "Message envoyé.",
+      "signInFirst": "Connectez-vous ou créez un compte pour écrire à {name}.",
+      "verifyFirst": "Confirmez votre adresse e-mail ({email}) avant d'envoyer un message.",
+      "alreadySent": "Vous avez déjà écrit à ce prestataire. Vous pouvez envoyer un autre message.",
+      "alreadyClient": "Vous êtes client de {name}."
+    }
+  },
+  "kinds": {
+    "weddings": "Mariages",
+    "corporate_events": "Événements d'entreprise",
+    "concerts": "Concerts",
+    "venues": "Lieux",
+    "other": "Autres"
+  },
+  "businesses": {
+    "title": "Mes prestataires",
+    "subtitle": "Les prestataires à qui vous avez écrit, et ceux dont vous êtes client.",
+    "open": "Ouvrir",
+    "empty": "Vous n'avez encore contacté aucun prestataire.",
+    "browse": "Parcourir l'annuaire",
+    "haveInvitation": "J'ai une invitation",
+    "invitationHint": "Collez le code d'invitation reçu par e-mail, ou le lien complet.",
+    "invitationCode": "Code d'invitation",
+    "level": {
+      "client": "Client",
+      "interested": "Demande envoyée",
+      "ended": "Accès terminé"
+    },
+    "explain": {
+      "client": "Vos événements, invités et placements avec {name}.",
+      "interested": "{name} a reçu votre message et vous répondra.",
+      "ended": "Votre accès à {name} a pris fin."
+    }
+  },
+  "business": {
+    "notClientTitle": "Pas encore ouvert",
+    "notClientBody": "{name} ouvre votre portail une fois que vous êtes client. D'ici là, il répond à vos messages par e-mail.",
+    "endedTitle": "Accès terminé",
+    "endedBody": "Ce prestataire a fermé votre accès à son portail."
+  },
+  "invite": {
+    "lead": "{name} vous invite sur son portail client.",
+    "for": "Invitation pour {email}",
+    "accept": "Accepter l'invitation",
+    "signInFirst": "Connectez-vous ou créez un compte pour l'accepter.",
+    "haveAccount": "J'ai déjà un compte",
+    "otherEmail": "Vous êtes connecté en tant que {email}. L'invitation sera liée à ce compte.",
+    "accepted": "Invitation acceptée. {name} ouvrira bientôt votre portail.",
+    "acceptedClient": "Bienvenue chez {name}.",
+    "expired": "Cette invitation a expiré. Demandez-en une nouvelle à {name}.",
+    "used": "Cette invitation a déjà été acceptée.",
+    "missing": "Cette invitation n'existe pas. Vérifiez le lien de votre e-mail."
+  },
+  "account": {
+    "title": "Mon compte",
+    "verified": "Confirmé",
+    "notVerified": "Pas encore confirmé",
+    "language": "Langue",
+    "languageHint": "Celle du portail et des e-mails que nous vous envoyons.",
+    "changePassword": "Changer mon mot de passe"
+  },
+  "home": {
+    "welcome": "Bonjour, {name}",
+    "events": "Vos événements",
+    "seeAll": "Tout voir",
+    "noEvents": "Aucun événement pour l'instant.",
+    "empty": "Rien à afficher pour l'instant.",
+    "back": "Accueil"
+  },
+  "event": {
+    "untitled": "Événement",
+    "missing": "Cet événement n'existe pas ou n'est pas le vôtre.",
+    "closed": "Cet événement est fermé aux modifications.",
+    "noPlan": "Cette réservation n'a pas de plan.",
+    "capacity": "{n} places",
+    "guestCount": "aucun invité | 1 invité | {n} invités",
+    "seatedOf": "{seated} sur {capacity} placés",
+    "holdUntil": "Réservé pour vous jusqu'au {at}",
+    "state": {
+      "held": "Option posée",
+      "confirmed": "Confirmé"
+    },
+    "tabs": {
+      "plan": "Plan",
+      "guests": "Invités",
+      "seating": "Placement"
+    }
+  },
+  "plan": {
+    "zoomIn": "Zoomer",
+    "zoomOut": "Dézoomer",
+    "fit": "Voir toute la salle",
+    "rearrange": "Réaménager le mobilier",
+    "readonly": "Le lieu aménage le mobilier.",
+    "soldSeat": "Cette modification supprime des places vendues ({seats}). Gardez-les dans le plan.",
+    "extras": {
+      "title": "Suppléments",
+      "total": "Total",
+      "hint": "Éléments payants de ce plan, tel qu'il a été enregistré."
+    },
+    "unseat": {
+      "title": "Des invités perdent leur place",
+      "body": "Un invité est assis à une place que cette modification supprime. | {count} invités sont assis à des places que cette modification supprime.",
+      "keep": "Continuer à modifier",
+      "confirm": "Enregistrer et les déplacer",
+      "kept": "Non enregistré : personne n'a perdu sa place."
+    },
+    "editor": {
+      "add": "Ajouter",
+      "undo": "Annuler",
+      "redo": "Rétablir",
+      "rotate": "Pivoter",
+      "remove": "Retirer",
+      "done": "Terminer",
+      "unsaved": "Non enregistré",
+      "saved": "Plan enregistré.",
+      "hint": "Touchez un élément pour le sélectionner · faites-le glisser pour le déplacer · pincez pour zoomer",
+      "selectedCount": "{n} sélectionnés",
+      "paletteTitle": "Ajouter du mobilier",
+      "paletteFilter": "Rechercher",
+      "paletteEmpty": "Aucun résultat.",
+      "discardConfirm": "Abandonner les modifications non enregistrées ?",
+      "unsavedConfirm": "Ce plan a des modifications non enregistrées. Quitter quand même ?",
+      "conflictTitle": "Quelqu'un a enregistré entre-temps",
+      "conflictBy": "{name} a enregistré une version plus récente à {at}.",
+      "conflictUnknown": "Une version plus récente a été enregistrée pendant que vous modifiiez.",
+      "conflictHint": "Rechargez pour la voir (vos modifications non enregistrées seront perdues), ou continuez et notez d'abord ce dont vous avez besoin.",
+      "keepEditing": "Continuer à modifier",
+      "reload": "Recharger"
+    },
+    "categories": {
+      "table": "Tables",
+      "row": "Rangées de places",
+      "seating": "Sièges",
+      "shape": "Formes",
+      "structure": "Structure",
+      "zone": "Zones",
+      "service": "Service",
+      "decor": "Décoration",
+      "marker": "Repères",
+      "annotation": "Annotations",
+      "other": "Autres"
+    }
+  },
+  "guests": {
+    "title": "Invités",
+    "counter": "{guests} invités · {seated} placés",
+    "add": "Ajouter un invité",
+    "edit": "Modifier l'invité",
+    "paste": "Coller une liste",
+    "search": "Chercher un invité ou un groupe",
+    "none": "Pas encore d'invités.",
+    "noMatch": "Aucun invité ne correspond.",
+    "name": "Nom",
+    "group": "Groupe",
+    "groupHint": "Une famille ou un groupe d'amis, pour les placer ensemble.",
+    "tagsLabel": "Besoins",
+    "allergy": "Allergies et régime",
+    "allergyHint": "Partagé avec l'équipe du lieu pour que la cuisine s'organise.",
+    "rsvpLabel": "Réponse",
+    "pasteTitle": "Coller une liste d'invités",
+    "pasteField": "Noms",
+    "pasteHint": "Un nom par ligne.",
+    "pasteGroup": "Groupe pour tous (facultatif)",
+    "pasteCount": "{n} nom | {n} noms",
+    "pasteAdd": "Ajouter les invités",
+    "added": "{n} invité ajouté. | {n} invités ajoutés.",
+    "tooMany": "{max} noms au maximum à la fois.",
+    "removed": "Invité retiré.",
+    "deleteTitle": "Retirer cet invité ?",
+    "deleteBody": "{name} quitte la liste des invités et sa place se libère.",
+    "tags": {
+      "child": "Enfant",
+      "vegetarian": "Végétarien",
+      "vegan": "Végan",
+      "accessible_seat": "Place accessible",
+      "high_chair": "Chaise haute"
+    },
+    "rsvp": {
+      "pending": "Pas de réponse",
+      "yes": "Vient",
+      "no": "Ne vient pas"
+    }
+  },
+  "seating": {
+    "seatLabel": "Place {seat}",
+    "guest": "Invité",
+    "seatHere": "Placer ici",
+    "empty": "Libérer la place",
+    "emptied": "Place libérée.",
+    "seatedAt": "{name} est placé en {seat}.",
+    "notSeated": "Pas encore placé",
+    "seatAction": "Placer…",
+    "seatTitle": "Placer {name}",
+    "seatLabelField": "Étiquette de la place",
+    "seatLabelHint": "Comme le plan l'affiche : C12 dans une rangée, 7 · 4 à la table 7.",
+    "onlyUnseated": "Seulement les invités sans place",
+    "noGuests": "Ajoutez d'abord des invités dans l'onglet Invités.",
+    "tapHint": "Touchez une place pour choisir qui s'y assoit.",
+    "takenHint": "Cette place est prise.",
+    "takenSeat": "La place {seat} est prise.",
+    "unknown": "Aucune place ne porte l'étiquette {labels}.",
+    "ambiguous": "Plusieurs places répondent à {labels}. Touchez la place sur le plan.",
+    "oneSeat": "Saisissez l'étiquette d'une place.",
+    "legend": {
+      "free": "Libre",
+      "mine": "Mon invité",
+      "taken": "Prise"
+    }
+  },
+  "errors": {
+    "generic": "Une erreur s'est produite. Réessayez.",
+    "network": "Pas de connexion. Vérifiez votre accès à internet et réessayez.",
+    "timeout": "Le serveur a mis trop de temps à répondre. Réessayez.",
+    "server": "Le serveur a rencontré un problème. Réessayez dans un instant.",
+    "not_found": "Introuvable.",
+    "unauthenticated": "Veuillez vous connecter.",
+    "session_expired": "Votre session a pris fin. Reconnectez-vous.",
+    "invalid_credentials": "E-mail ou mot de passe incorrect.",
+    "email_taken": "Un compte existe déjà avec cet e-mail.",
+    "invalid_code": "Ce code n'est pas bon ou a expiré. Demandez-en un nouveau.",
+    "email_not_verified": "Confirmez d'abord votre adresse e-mail.",
+    "not_a_client": "Vous n'êtes pas client de ce prestataire.",
+    "invitation_expired": "Cette invitation a expiré.",
+    "invitation_used": "Quelqu'un d'autre a déjà accepté cette invitation.",
+    "released": "Cet événement est clos : il ne peut plus être modifié.",
+    "seat_taken": "Cette place est déjà prise.",
+    "not_adaptable": "Le mobilier de cet espace ne peut pas être réaménagé.",
+    "too_many_requests": "Trop de tentatives. Patientez un instant et réessayez.",
+    "validation_failed": "Certains champs ne sont pas corrects. Vérifiez-les et réessayez.",
+    "business_not_found": "Ce prestataire n'est pas dans l'annuaire.",
+    "invitation_not_found": "Cette invitation n'existe pas.",
+    "crm_unavailable": "Impossible de joindre le prestataire pour le moment. Réessayez dans un instant.",
+    "crm_rejected": "Le prestataire n'a pas pu traiter cette demande. Réessayez plus tard.",
+    "contact_linked": "Cette invitation est déjà liée à un autre compte.",
+    "account_linked": "Votre compte est déjà lié à un autre contact de ce prestataire. Demandez-leur de vérifier."
+  }
+}

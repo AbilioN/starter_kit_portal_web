@@ -1,0 +1,33 @@
+{
+  "name": "starter-kit-portal-web",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxi typecheck",
+    "test:unit": "vitest run",
+    "test:e2e": "bash scripts/e2e.sh"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@types/node": "^24.13.3",
+    "nuxt": "^3.21.2",
+    "typescript": "^5.9.3",
+    "vite-plugin-vuetify": "^2.1.2",
+    "vitest": "^3.2.4",
+    "vue-tsc": "^3.1.5"
+  },
+  "dependencies": {
+    "@mdi/font": "7.4.47",
+    "@nuxtjs/i18n": "^10.6.0",
+    "konva": "^10.14.0",
+    "vue": "3.5.13",
+    "vue-konva": "^4.0.1",
+    "vuetify": "3.7.18"
+  }
+}

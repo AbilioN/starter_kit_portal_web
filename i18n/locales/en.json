@@ -1,0 +1,318 @@
+{
+  "app": {
+    "name": "Portal"
+  },
+  "nav": {
+    "directory": "Directory",
+    "myBusinesses": "My businesses",
+    "account": "Account",
+    "language": "Language"
+  },
+  "common": {
+    "save": "Save",
+    "saved": "Saved.",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "retry": "Try again",
+    "continue": "Continue"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "signInTitle": "Welcome back",
+    "signInSubtitle": "Sign in to see your businesses and events.",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "One account for every business you work with.",
+    "createAccount": "Create an account",
+    "noAccount": "New here?",
+    "haveAccount": "Already have an account?",
+    "signInInstead": "Sign in instead",
+    "name": "Your name",
+    "email": "E-mail",
+    "password": "Password",
+    "newPassword": "New password",
+    "passwordMin": "At least 8 characters.",
+    "code": "Code",
+    "codeHint": "The 6 digits we sent you by e-mail.",
+    "forgotLink": "Forgot your password?",
+    "backToSignIn": "Back to sign in",
+    "sessionExpired": "Your session ended. Please sign in again.",
+    "verify": {
+      "title": "Check your e-mail",
+      "subtitle": "Type the code we sent you to confirm your address.",
+      "sent": "We sent a 6-digit code to {email}. It is valid for 15 minutes.",
+      "submit": "Confirm",
+      "resend": "Send a new code",
+      "resendIn": "Send a new code in {s} s",
+      "done": "Your e-mail is confirmed.",
+      "banner": "Confirm your e-mail address to send messages to businesses.",
+      "bannerAction": "Confirm my e-mail"
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "subtitle": "Tell us your e-mail and we will send you a code to choose a new one.",
+      "submit": "Send me a code"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "subtitle": "If {email} has an account, a code is on its way.",
+      "submit": "Change password",
+      "done": "Password changed. Sign in with your new password.",
+      "again": "Did not get a code? Ask again"
+    }
+  },
+  "directory": {
+    "title": "Find a business",
+    "subtitle": "Venues, planners and organisers that welcome new clients.",
+    "search": "Search by name, city or what they do",
+    "allKinds": "All",
+    "empty": "No businesses are listed yet.",
+    "noMatch": "No business matches your search.",
+    "back": "Directory",
+    "notListed": "This business is not listed in the directory.",
+    "inquiry": {
+      "title": "Send a message",
+      "message": "Your message",
+      "placeholder": "Tell them about your event: the date, how many guests, what you have in mind…",
+      "phone": "Phone (optional)",
+      "send": "Send message",
+      "sent": "Message sent. {name} will get back to you.",
+      "sentToast": "Message sent.",
+      "signInFirst": "Sign in or create an account to send {name} a message.",
+      "verifyFirst": "Confirm your e-mail address ({email}) before sending a message.",
+      "alreadySent": "You already wrote to this business. You can send another message.",
+      "alreadyClient": "You are a client of {name}."
+    }
+  },
+  "kinds": {
+    "weddings": "Weddings",
+    "corporate_events": "Corporate events",
+    "concerts": "Concerts",
+    "venues": "Venues",
+    "other": "Other"
+  },
+  "businesses": {
+    "title": "My businesses",
+    "subtitle": "The businesses you have written to, and the ones you are a client of.",
+    "open": "Open",
+    "empty": "You have not contacted any business yet.",
+    "browse": "Browse the directory",
+    "haveInvitation": "I have an invitation",
+    "invitationHint": "Paste the invitation code from the e-mail, or the whole link.",
+    "invitationCode": "Invitation code",
+    "level": {
+      "client": "Client",
+      "interested": "Request sent",
+      "ended": "Access ended"
+    },
+    "explain": {
+      "client": "Your events, guests and seating with {name}.",
+      "interested": "{name} has your message and will get back to you.",
+      "ended": "Your access to {name} has ended."
+    }
+  },
+  "business": {
+    "notClientTitle": "Not open yet",
+    "notClientBody": "{name} opens your portal once you are their client. Until then, they will reply to your messages by e-mail.",
+    "endedTitle": "Access ended",
+    "endedBody": "This business has closed your access to its portal."
+  },
+  "invite": {
+    "lead": "{name} invites you to their client portal.",
+    "for": "Invitation for {email}",
+    "accept": "Accept invitation",
+    "signInFirst": "Sign in or create an account to accept it.",
+    "haveAccount": "I already have an account",
+    "otherEmail": "You are signed in as {email}. The invitation will be linked to this account.",
+    "accepted": "Invitation accepted. {name} will open your portal soon.",
+    "acceptedClient": "Welcome to {name}.",
+    "expired": "This invitation has expired. Ask {name} to send you a new one.",
+    "used": "This invitation has already been accepted.",
+    "missing": "This invitation does not exist. Check the link in your e-mail."
+  },
+  "account": {
+    "title": "My account",
+    "verified": "Confirmed",
+    "notVerified": "Not confirmed yet",
+    "language": "Language",
+    "languageHint": "For this portal and the e-mails we send you.",
+    "changePassword": "Change my password"
+  },
+  "home": {
+    "welcome": "Hello, {name}",
+    "events": "Your events",
+    "seeAll": "See all",
+    "noEvents": "No events yet.",
+    "empty": "Nothing to show yet.",
+    "back": "Home"
+  },
+  "event": {
+    "untitled": "Event",
+    "missing": "This event does not exist, or is not yours.",
+    "closed": "This event is closed for changes.",
+    "noPlan": "This booking has no floor plan.",
+    "capacity": "{n} seats",
+    "guestCount": "no guests | 1 guest | {n} guests",
+    "seatedOf": "{seated} of {capacity} seated",
+    "holdUntil": "Held for you until {at}",
+    "state": {
+      "held": "On hold",
+      "confirmed": "Confirmed"
+    },
+    "tabs": {
+      "plan": "Plan",
+      "guests": "Guests",
+      "seating": "Seating"
+    }
+  },
+  "plan": {
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "Show the whole room",
+    "rearrange": "Rearrange furniture",
+    "readonly": "The venue arranges the furniture.",
+    "soldSeat": "This change removes seats that are sold ({seats}). Keep them in the plan.",
+    "extras": {
+      "title": "Extras",
+      "total": "Total",
+      "hint": "Paid items in this plan, as it was last saved."
+    },
+    "unseat": {
+      "title": "Guests lose their seat",
+      "body": "One guest sits on a seat this change removes. | {count} guests sit on seats this change removes.",
+      "keep": "Keep editing",
+      "confirm": "Save and unseat them",
+      "kept": "Not saved: nobody lost their seat."
+    },
+    "editor": {
+      "add": "Add",
+      "undo": "Undo",
+      "redo": "Redo",
+      "rotate": "Rotate",
+      "remove": "Remove",
+      "done": "Done",
+      "unsaved": "Unsaved",
+      "saved": "Plan saved.",
+      "hint": "Tap a piece to select it · drag to move it · pinch to zoom",
+      "selectedCount": "{n} selected",
+      "paletteTitle": "Add furniture",
+      "paletteFilter": "Search",
+      "paletteEmpty": "Nothing matches.",
+      "discardConfirm": "Throw away your unsaved changes?",
+      "unsavedConfirm": "This plan has unsaved changes. Leave anyway?",
+      "conflictTitle": "Someone saved in the meantime",
+      "conflictBy": "{name} saved a newer version at {at}.",
+      "conflictUnknown": "A newer version was saved while you were editing.",
+      "conflictHint": "Reload to see it (your unsaved changes are lost), or keep editing to note what you need first.",
+      "keepEditing": "Keep editing",
+      "reload": "Reload"
+    },
+    "categories": {
+      "table": "Tables",
+      "row": "Rows of seats",
+      "seating": "Seating",
+      "shape": "Shapes",
+      "structure": "Structure",
+      "zone": "Areas",
+      "service": "Service",
+      "decor": "Decoration",
+      "marker": "Markers",
+      "annotation": "Notes",
+      "other": "Other"
+    }
+  },
+  "guests": {
+    "title": "Guests",
+    "counter": "{guests} guests · {seated} seated",
+    "add": "Add a guest",
+    "edit": "Edit guest",
+    "paste": "Paste a list",
+    "search": "Search a guest or a group",
+    "none": "No guests yet.",
+    "noMatch": "No guest matches.",
+    "name": "Name",
+    "group": "Group",
+    "groupHint": "A family or a group of friends, to seat them together.",
+    "tagsLabel": "Needs",
+    "allergy": "Allergies and diet",
+    "allergyHint": "Shared with the venue's team so the kitchen can plan.",
+    "rsvpLabel": "Answer",
+    "pasteTitle": "Paste a guest list",
+    "pasteField": "Names",
+    "pasteHint": "One name per line.",
+    "pasteGroup": "Group for all of them (optional)",
+    "pasteCount": "{n} name | {n} names",
+    "pasteAdd": "Add guests",
+    "added": "{n} guest added. | {n} guests added.",
+    "tooMany": "At most {max} names at a time.",
+    "removed": "Guest removed.",
+    "deleteTitle": "Remove this guest?",
+    "deleteBody": "{name} leaves the guest list and their seat becomes free.",
+    "tags": {
+      "child": "Child",
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "accessible_seat": "Accessible seat",
+      "high_chair": "High chair"
+    },
+    "rsvp": {
+      "pending": "No answer yet",
+      "yes": "Coming",
+      "no": "Not coming"
+    }
+  },
+  "seating": {
+    "seatLabel": "Seat {seat}",
+    "guest": "Guest",
+    "seatHere": "Seat here",
+    "empty": "Free the seat",
+    "emptied": "Seat freed.",
+    "seatedAt": "{name} sits at {seat}.",
+    "notSeated": "No seat yet",
+    "seatAction": "Seat…",
+    "seatTitle": "Seat {name}",
+    "seatLabelField": "Seat label",
+    "seatLabelHint": "As the plan shows it: C12 in a row, 7 · 4 at table 7.",
+    "onlyUnseated": "Only guests without a seat",
+    "noGuests": "Add guests in the Guests tab first.",
+    "tapHint": "Tap a seat to choose who sits there.",
+    "takenHint": "This seat is taken.",
+    "takenSeat": "Seat {seat} is taken.",
+    "unknown": "No seat is labelled {labels}.",
+    "ambiguous": "Several seats answer to {labels}. Tap the seat on the plan instead.",
+    "oneSeat": "Type the label of one seat.",
+    "legend": {
+      "free": "Free",
+      "mine": "My guest",
+      "taken": "Taken"
+    }
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "No connection. Check your internet and try again.",
+    "timeout": "The server took too long to answer. Please try again.",
+    "server": "The server had a problem. Please try again in a moment.",
+    "not_found": "Not found.",
+    "unauthenticated": "Please sign in.",
+    "session_expired": "Your session ended. Please sign in again.",
+    "invalid_credentials": "Wrong e-mail or password.",
+    "email_taken": "An account with this e-mail already exists.",
+    "invalid_code": "That code is not right, or it has expired. Ask for a new one.",
+    "email_not_verified": "Confirm your e-mail address first.",
+    "not_a_client": "You are not a client of this business.",
+    "invitation_expired": "This invitation has expired.",
+    "invitation_used": "This invitation was already accepted by someone else.",
+    "released": "This event is closed: it can no longer be changed.",
+    "seat_taken": "That seat is already taken.",
+    "not_adaptable": "The furniture in this space cannot be rearranged.",
+    "too_many_requests": "Too many attempts. Wait a moment and try again.",
+    "validation_failed": "Some fields are not right. Check them and try again.",
+    "business_not_found": "This business is not in the directory.",
+    "invitation_not_found": "This invitation does not exist.",
+    "crm_unavailable": "The business cannot be reached right now. Please try again in a moment.",
+    "crm_rejected": "The business could not take this request. Please try again later.",
+    "contact_linked": "This invitation is already linked to another account.",
+    "account_linked": "Your account is already linked to another contact of this business. Ask them to check."
+  }
+}
