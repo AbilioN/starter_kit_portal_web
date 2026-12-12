@@ -33,6 +33,8 @@ const adminMenu = async () => (await crm.call('GET', `/events/${eventId}/menu`))
 const groupId = (name: string) => classic.groups.find(g => g.name === name)!.id;
 const optionId = (group: string, name: string) =>
   classic.groups.find(g => g.name === group)!.options.find(o => o.name === name)!.id;
+/** The catalogue's texts are per-language maps (root docs/31 §2.1): these menus are written in English. */
+const en = (text: string | null) => (text ? { en: text } : {});
 const guestRow = (page: Page, name: string) => page.getByTestId('guest-row').filter({ hasText: `${name} ${run}` });
 
 test.beforeAll(async () => {
@@ -49,38 +51,38 @@ test.beforeAll(async () => {
   await becomesClient(person, TENANT);
 
   classic = (await crm.call('POST', '/menus', {
-    name: `Classic ${run}`,
-    description: 'Our wedding menu.',
+    names: en(`Classic ${run}`),
+    descriptions: en('Our wedding menu.'),
     price_per_person: '85.00',
     for_children: false,
     is_active: true,
     groups: [
       {
-        name: 'Starters', min_choices: 2, max_choices: 2, per_guest: false,
+        names: en('Starters'), min_choices: 2, max_choices: 2, per_guest: false,
         options: [
-          { name: 'Soup', description: 'Of the day.', tags: ['vegan'], allergens: ['celery'], extra_price: null },
-          { name: 'Salad', description: null, tags: ['vegetarian'], allergens: ['mustard'], extra_price: null },
-          { name: 'Ham', description: null, tags: [], allergens: [], extra_price: null },
+          { names: en('Soup'), descriptions: en('Of the day.'), tags: ['vegan'], allergens: ['celery'], extra_price: null },
+          { names: en('Salad'), descriptions: en(null), tags: ['vegetarian'], allergens: ['mustard'], extra_price: null },
+          { names: en('Ham'), descriptions: en(null), tags: [], allergens: [], extra_price: null },
         ],
       },
       {
-        name: 'Main course', min_choices: 1, max_choices: 2, per_guest: true,
+        names: en('Main course'), min_choices: 1, max_choices: 2, per_guest: true,
         options: [
-          { name: 'Veal', description: null, tags: [], allergens: ['milk'], extra_price: null },
-          { name: 'Risotto', description: null, tags: ['vegetarian', 'gluten_free'], allergens: ['milk'], extra_price: null },
+          { names: en('Veal'), descriptions: en(null), tags: [], allergens: ['milk'], extra_price: null },
+          { names: en('Risotto'), descriptions: en(null), tags: ['vegetarian', 'gluten_free'], allergens: ['milk'], extra_price: null },
         ],
       },
     ],
   })).data;
   kids = (await crm.call('POST', '/menus', {
-    name: `Little ones ${run}`,
-    description: null,
+    names: en(`Little ones ${run}`),
+    descriptions: en(null),
     price_per_person: '30.00',
     for_children: true,
     is_active: true,
     groups: [{
-      name: 'Kids main', min_choices: 1, max_choices: 1, per_guest: false,
-      options: [{ name: 'Pasta', description: null, tags: ['vegetarian'], allergens: ['gluten', 'eggs'], extra_price: null }],
+      names: en('Kids main'), min_choices: 1, max_choices: 1, per_guest: false,
+      options: [{ names: en('Pasta'), descriptions: en(null), tags: ['vegetarian'], allergens: ['gluten', 'eggs'], extra_price: null }],
     }],
   })).data;
 
@@ -210,7 +212,7 @@ test('a client chooses a menu, changes a guest\'s dish, sends it, and sees it lo
   await expect(page.getByTestId('menu-actions')).toHaveCount(0);
   // Only what was chosen: the other dishes are gone, the chosen ones cannot be tapped.
   await expect(page.getByTestId('menu-courses').locator('[data-dish="Ham"]')).toHaveCount(0);
-  await expect(page.getByTestId('menu-courses').locator('[data-dish="Soup"]')).toHaveClass(/v-list-item--disabled/);
+  await expect(page.getByTestId('menu-courses').locator('[data-dish="Soup"]')).not.toHaveClass(/v-list-item--link/);
 
   // The dishes are still shown, no longer changeable.
   await page.getByTestId('tab-guests').click();

@@ -30,6 +30,14 @@ describe('eventTabs (root docs/30 §3.3, §6)', () => {
     expect(tabs.map(t => [t.type, t.editable])).toEqual([['plan', true], ['seating', false]]);
   });
 
+  it('knows the payments module (docs/31 §4.3), after the menu', () => {
+    const tabs = eventTabs({
+      can,
+      modules: [{ type: 'menu', editable: true }, { type: 'payments', editable: false }],
+    });
+    expect(tabs.map(t => [t.type, t.editable])).toEqual([['menu', true], ['payments', false]]);
+  });
+
   it('falls back to the three tabs from `can` when the server sends no modules', () => {
     const tabs = eventTabs({ can });
     expect(tabs.map(t => [t.type, t.editable])).toEqual([['plan', true], ['guests', true], ['seating', false]]);

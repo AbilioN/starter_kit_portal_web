@@ -1,5 +1,6 @@
 import type { PortalClient } from '~/infrastructure/http/PortalClient';
 import type { MenuSaveBody, MenuView } from '~/types/menu';
+import type { ChargesView, PayResult, SimulatedOutcome } from '~/types/payments';
 import type { PlanDocument, PlanElementType } from '~/types/plans';
 import type { GuestDraft, HomeSection, PortalEventDetail, PortalEventRow, PortalGuest, PortalMe } from '~/types/portal';
 
@@ -72,6 +73,17 @@ export class PortalRepository {
 
   submitMenu(tenant: string, eventId: string, baseVersion: number) {
     return this.http.post<MenuView>(tenant, `/events/${seg(eventId)}/menu/submit`, { base_version: baseVersion });
+  }
+
+  /* Charges and their simulated payment (root docs/31 §4.4). */
+
+  charges(tenant: string, eventId: string) {
+    return this.http.get<ChargesView>(tenant, `/events/${seg(eventId)}/charges`);
+  }
+
+  /** A simulation: `simulate` says which outcome to pretend. No card or bank data exists anywhere. */
+  payCharge(tenant: string, eventId: string, chargeId: string, simulate: SimulatedOutcome) {
+    return this.http.post<PayResult>(tenant, `/events/${seg(eventId)}/charges/${seg(chargeId)}/pay`, { simulate });
   }
 
   /** `{ <group_id>: <option_id> | null }`: null goes back to the suggestion. */

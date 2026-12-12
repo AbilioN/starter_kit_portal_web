@@ -164,7 +164,8 @@
       "plan": "Plan",
       "guests": "Invités",
       "seating": "Placement",
-      "menu": "Menu"
+      "menu": "Menu",
+      "payments": "Paiements"
     },
     "noModules": "Il n'y a rien à préparer pour cet événement dans le portail."
   },
@@ -318,7 +319,9 @@
     "account_linked": "Votre compte est déjà lié à un autre contact de ce prestataire. Demandez-leur de vérifier.",
     "module_off": "Cette partie de l'événement n'est plus disponible.",
     "menu_locked": "Le menu ne peut plus être modifié.",
-    "menu_incomplete": "Le menu n'est pas encore complet :"
+    "menu_incomplete": "Le menu n'est pas encore complet :",
+    "charge_closed": "Ce montant n'est plus ouvert : il a été payé ou annulé entre-temps.",
+    "payments_unavailable": "Les paiements ne sont pas disponibles pour le moment."
   },
   "menu": {
     "rule": {
@@ -406,6 +409,45 @@
       "saved": "Plat enregistré.",
       "change": "{course} pour {name}"
     },
-    "retired": "Plus proposé"
+    "retired": "Plus proposé",
+    "gallery": {
+      "open": "Photos de {name}",
+      "counter": "{n} sur {total}",
+      "previous": "Photo précédente",
+      "next": "Photo suivante",
+      "alt": "{name}, photo {n}"
+    }
+  },
+  "payments": {
+    "banner": "Les paiements ici sont simulés : aucun argent n'est prélevé.",
+    "totals": {
+      "total": "Total",
+      "paid": "Payé",
+      "outstanding": "Restant dû",
+      "overdue": "En retard"
+    },
+    "state": {
+      "pending": "En attente",
+      "paid": "Payé",
+      "overdue": "En retard",
+      "cancelled": "Annulé"
+    },
+    "due": "Échéance le {date}",
+    "noDueDate": "Pas d'échéance",
+    "paidSimulated": "Payé le {date} (simulé)",
+    "paidManual": "Marqué comme payé par {business} le {date}",
+    "reference": "Référence {reference}",
+    "pay": "Payer",
+    "none": "{business} n'a encore ajouté aucun montant pour cet événement.",
+    "paidToast": "Paiement simulé. Référence {reference}.",
+    "dialog": {
+      "title": "Payer ce montant",
+      "simulated": "Paiement simulé : aucun argent n'est déplacé.",
+      "succeed": "Simuler un paiement réussi",
+      "decline": "Simuler un paiement refusé",
+      "succeeded": "Le paiement simulé a abouti et le montant est marqué comme payé.",
+      "declined": "Le paiement simulé a été refusé. Rien n'a été prélevé et le montant reste en attente.",
+      "reason": "Motif indiqué : {reason}"
+    }
   }
 }

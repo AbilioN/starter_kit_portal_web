@@ -32,6 +32,12 @@ export const eventDays = (startsAt: string, endsAt: string): { first: string; la
 const formatDay = (ymd: string, locale: string): string =>
   fromYmd(ymd).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 
+/** A day as written (`YYYY-MM-DD`, a charge's due date), never moved by the reader's zone. */
+export const formatYmd = (ymd: string | null | undefined, locale: string): string =>
+  (ymd && /^\d{4}-\d{2}-\d{2}$/.test(ymd)
+    ? fromYmd(ymd).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' })
+    : ymd ?? '');
+
 export const formatEventDates = (startsAt: string, endsAt: string, locale: string): string => {
   if (!startsAt || !endsAt) return '';
   const { first, last } = eventDays(startsAt, endsAt);

@@ -26,6 +26,8 @@ const load = async () => {
 };
 
 onMounted(load);
+// Titles and spaces are the business's words, in the app's language (docs/31 §2.3).
+useOnLocaleChange(load);
 </script>
 
 <template>

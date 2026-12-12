@@ -36,6 +36,20 @@ export class Crm {
     return text ? JSON.parse(text) : null;
   }
 
+  /** A multipart upload (a menu or dish photo, root docs/31 §3). */
+  async upload(path: string, field: string, file: { name: string; type: string; bytes: Buffer }): Promise<any> {
+    const form = new FormData();
+    form.append(field, new Blob([new Uint8Array(file.bytes)], { type: file.type }), file.name);
+    const response = await fetch(`${CRM_URL}/api/admin${withTenant(path)}`, {
+      method: 'POST',
+      headers: { Accept: 'application/json', Authorization: `Bearer ${this.token}` },
+      body: form,
+    });
+    const text = await response.text();
+    if (!response.ok) throw new Error(`CRM upload ${path} -> ${response.status}: ${text.slice(0, 500)}`);
+    return text ? JSON.parse(text) : null;
+  }
+
   /** The business in the platform's directory (root docs/29 §5.6). */
   publish(profile: { name: string; kind?: string; description?: string; city?: string }): Promise<Json> {
     return this.call('PUT', '/public-profile', { listed: true, ...profile });

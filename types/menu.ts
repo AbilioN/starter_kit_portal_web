@@ -30,6 +30,13 @@ export interface MenuOption {
   /** False once the business retired it: listed only while still picked, never offered again. */
   is_active: boolean;
   position?: number;
+  /** Up to 6, in the business's order (root docs/31 §3). Only http(s) addresses are kept. */
+  photos: MenuPhoto[];
+}
+
+export interface MenuPhoto {
+  id: string;
+  url: string;
 }
 
 export interface MenuGroup {

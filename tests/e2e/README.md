@@ -19,6 +19,10 @@ platform's `CORS_ORIGINS` names that origin and refuses any other.
 
 ## Rules
 
+- **The `e2e` tenant is shared** with the panel's and the Flutter app's
+  suites, and `scripts/e2e.sh` rebuilds it before every run. Never run this
+  suite while another one is running against it: the reset pulls the tenant
+  out from under the other run.
 - **Only the CRM's `e2e` tenant.** The platform is not reset, so every test
   registers new accounts under a unique address (`unique()`).
 - **Prepare through the APIs, assert through the screen.** `support/crm.ts`
@@ -31,5 +35,8 @@ platform's `CORS_ORIGINS` names that origin and refuses any other.
   Anything that crosses that gap is waited for with `until()`, never a sleep.
 - **The plan is a Konva canvas**: `support/plan.ts` reads a seat's
   `seatState` and clicks it through `window.Konva`.
+- **Images are made in memory** (`support/images.ts`, a solid-colour PNG)
+  and uploaded with `Crm.upload()`: no binary files in the repository.
 - `inquiry.spec.ts` runs on a phone viewport (the `phone` project); the rest
-  on a desktop one.
+  on a desktop one. `menu.spec.ts` is root docs/30 §7, `payments.spec.ts`
+  docs/31 §7 (a second language, a dish gallery, simulated payments).

@@ -39,6 +39,8 @@ const load = async () => {
 };
 
 onMounted(load);
+// Section titles and events are the business's words, in the app's language (docs/31 §2.3).
+useOnLocaleChange(load);
 
 const greetingName = computed(() => business.me.value?.contact?.name || session.account.value?.name || '');
 const PREVIEW = 3;

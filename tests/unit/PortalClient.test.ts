@@ -6,14 +6,14 @@ import { fakeFetch, type Responder } from './fakeFetch';
 
 const NOW = 1_800_000_000_000;
 
-const build = (respond: Responder, opts: { now?: () => number; localTenantQuery?: boolean } = {}) => {
+const build = (respond: Responder, opts: { now?: () => number; localTenantQuery?: boolean; locale?: () => string | null } = {}) => {
   let n = 0;
   const mint = vi.fn(async (tenant: string): Promise<PortalToken> => {
     n++;
     return { token: `portal-${tenant}-${n}`, expires_in: 900, api_base_url: 'http://localhost:8006/api/portal/v1', tenant };
   });
   const { fetch, calls } = fakeFetch(respond);
-  const client = new PortalClient({ mint, fetch, now: opts.now ?? (() => NOW), localTenantQuery: opts.localTenantQuery ?? true });
+  const client = new PortalClient({ mint, fetch, now: opts.now ?? (() => NOW), localTenantQuery: opts.localTenantQuery ?? true, locale: opts.locale });
   return { client, mint, calls };
 };
 
@@ -25,6 +25,18 @@ describe('PortalClient', () => {
     expect(mint).toHaveBeenCalledWith('tenant-a');
     expect(calls[0]!.url).toBe('http://localhost:8006/api/portal/v1/me?tenant=tenant-a');
     expect(calls[0]!.headers.Authorization).toBe('Bearer portal-tenant-a-1');
+  });
+
+  it('sends the language chosen in the app as Accept-Language, read at each call (docs/31 §2.3)', async () => {
+    let language = 'pt';
+    const { client, calls } = build(() => ({ status: 200, body: [] }), { locale: () => language });
+
+    await client.get('tenant-a', '/events');
+    language = 'fr';
+    await client.put('tenant-a', '/events/e1/menu', { base_version: 1 });
+    await client.post('tenant-a', '/events/e1/charges/c1/pay', { simulate: 'decline' });
+
+    expect(calls.map(c => c.headers['Accept-Language'])).toEqual(['pt', 'fr', 'fr']);
   });
 
   it('reuses a cached token until shortly before it expires', async () => {

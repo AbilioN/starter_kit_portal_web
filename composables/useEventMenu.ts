@@ -70,7 +70,7 @@ export const useEventMenu = (options: EventMenuOptions = {}) => {
     try {
       take(await $services.portal.menu(business, id));
     } catch (e) {
-      refused(e);
+      await refused(e);
     } finally {
       loading.value = false;
     }
@@ -83,26 +83,32 @@ export const useEventMenu = (options: EventMenuOptions = {}) => {
       const keep = !discard && dirty.value;
       take(await $services.portal.menu(tenant.value, eventId.value), keep);
     } catch (e) {
-      refused(e);
+      // A read is never a conflict or a lock, so this cannot loop back into a reload.
+      await refused(e);
     }
   };
 
-  /** Reads a refusal into `error`, `code` and `problems`, and reloads when what is on screen is stale. */
-  const refused = (e: unknown) => {
+  /**
+   * Reads a refusal into `error`, `code` and `problems`, and reloads when
+   * what is on screen is stale. The reload is awaited: a write stays
+   * `saving` (its buttons disabled) until the fresh version is in hand, so a
+   * second tap can never send the stale `base_version` again.
+   */
+  const refused = async (e: unknown): Promise<void> => {
     code.value = e instanceof ApiError ? e.code : null;
     switch (code.value) {
       case 'version_conflict':
         error.value = t('menu.conflictReloaded');
-        void reload(true);
+        await reload(true);
         break;
       case 'menu_locked':
         error.value = t('errors.menu_locked');
-        void reload(true);
+        await reload(true);
         break;
       case 'released':
         error.value = t('errors.released');
-        void reload(true);
         options.onEventChanged?.();
+        await reload(true);
         break;
       case 'module_off':
         error.value = t('errors.module_off');
@@ -125,7 +131,7 @@ export const useEventMenu = (options: EventMenuOptions = {}) => {
       take(await action());
       return true;
     } catch (e) {
-      refused(e);
+      await refused(e);
       return false;
     } finally {
       saving.value = false;
@@ -159,7 +165,7 @@ export const useEventMenu = (options: EventMenuOptions = {}) => {
 
   /* ── the writes ─────────────────────────────────────────────────────── */
 
-  const save = (): Promise<boolean> => write(() => {
+  const save = async (): Promise<boolean> => (saving.value ? false : write(() => {
     const selection = pruneSelection(view.value!, draft.value);
     return $services.portal.saveMenu(tenant.value, eventId.value, {
       base_version: view.value!.version,
@@ -167,7 +173,7 @@ export const useEventMenu = (options: EventMenuOptions = {}) => {
       child_menu_id: selection.child_menu_id,
       options: selection.options,
     });
-  });
+  }));
 
   /**
    * Saves what is unsaved first, then sends the menu to the business. An
@@ -175,7 +181,8 @@ export const useEventMenu = (options: EventMenuOptions = {}) => {
    * would answer (422 `menu_incomplete`) without the round trip.
    */
   const submit = async (): Promise<boolean> => {
-    if (!view.value) return false;
+    // One write at a time: a second tap while one is in flight (or reloading after a refusal) does nothing.
+    if (!view.value || saving.value) return false;
     if (!isComplete(view.value, draft.value)) {
       clear();
       code.value = 'menu_incomplete';
@@ -200,7 +207,7 @@ export const useEventMenu = (options: EventMenuOptions = {}) => {
         code.value = e.code;
         error.value = Object.values(e.errors ?? {})[0]?.[0] ?? describe(e);
       } else {
-        refused(e);
+        await refused(e);
       }
       return false;
     } finally {

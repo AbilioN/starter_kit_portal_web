@@ -2,7 +2,7 @@
 
 The customer web portal: where a person signs in, finds a business in the
 directory, writes to it, accepts an invitation and, once they are a client,
-manages their events (plan, guests, seating, menu). The Flutter app is the other
+manages their events (plan, guests, seating, menu, payments). The Flutter app is the other
 client of the same APIs. The contract is root `docs/29-customer-portal-and-platform.md`
 (§2–§7); the plan format is root `docs/28` (§4, §15).
 
@@ -145,12 +145,34 @@ A sold seat arrives as `{ taken: true }` and never names anyone.
   only decides what to draw. Tags and the 14 EU allergens are fixed keys,
   translated under `menu.tags` / `menu.allergens`; unknown keys are not shown.
 
+## Languages, dish photos and simulated payments (root docs/31)
+
+- **The business's words arrive in the app's language.** `PortalClient`
+  sends `Accept-Language` = the UI language (read at each call, never the
+  browser's) on every portal call, and the CRM resolves menu names,
+  furniture labels and titles with it. After a language switch,
+  `useOnLocaleChange()` reloads what is on screen; the menu keeps an unsaved
+  draft. Signed in, the language menu is in the bar on every screen and
+  changes the account's `locale`.
+- **Dish photos**: the first as a thumbnail, the gallery (`DishGallery.vue`)
+  with arrows, the keyboard's arrows, swipe and Esc. A dish line is never a
+  disabled list item (Vuetify turns off pointer events there, which would
+  make a read-only thumbnail dead); it is clickable only while editable.
+- **Payments are simulated, and every screen says so.** The Payments tab
+  (`EventPaymentsTab.vue`, `useEventCharges()`) shows the charges and the
+  totals under a banner; Pay opens a dialog whose ONLY inputs are two
+  buttons, "Simulate a successful payment" and "Simulate a declined
+  payment". **Never add a card or bank field**: docs/31 §4.2 forbids it, and
+  the e2e asserts the dialog has no input. A decline is a 200 with
+  `outcome: declined`, not an error. 409 `charge_closed` reloads the list;
+  `released` and 403 `module_off` reload the event.
+
 ## Commands
 
 ```bash
 npm run dev          # :3002
 npm run typecheck    # nuxi typecheck (vue-tsc); covers tests/ too
-npm run test:unit    # Vitest: token logic, seat labels, menu display, tabs (tests/unit)
+npm run test:unit    # Vitest: token logic, seat labels, menu, payments, tabs, dates (tests/unit)
 npm run test:e2e     # Playwright in Docker against the real stack
 ```
 
@@ -168,6 +190,10 @@ Recipe and rules: `tests/e2e/README.md`. In short:
 - it runs Playwright in Docker, with socat mirroring the four ports so the
   page is served from `localhost:3002`. `--network host` does not work on
   this machine.
+
+**The `e2e` tenant is shared** with the panel's and the Flutter app's
+suites, and `scripts/e2e.sh` rebuilds it first: never run it while another
+suite runs against it.
 
 **The suite needs the CRM's outbox delivered.** Listing a business,
 becoming a client and receiving an invitation all reach the platform as

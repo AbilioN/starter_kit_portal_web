@@ -23,6 +23,8 @@ const props = defineProps<{ store: PortalEventStore; editable?: boolean }>();
 
 const { t, locale } = useI18n();
 const catalogue = useElementTypes();
+// The palette's labels are the business's words, in the app's language (docs/31 §2.3).
+useOnLocaleChange(() => (catalogue.types.value.length ? catalogue.load(props.store.tenant.value) : undefined));
 
 const detail = computed(() => props.store.detail.value!);
 const plan = computed(() => detail.value.plan);

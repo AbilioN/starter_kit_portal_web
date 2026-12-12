@@ -3,7 +3,9 @@ import type { PortalClient } from '~/infrastructure/http/PortalClient';
 import { PortalRepository } from '~/infrastructure/repositories/PortalRepository';
 import { normaliseDocument } from '~/utils/plans/geometry';
 import type { PlanConflict, PlanDocument, PlanElementType } from '~/types/plans';
-import type { MenuDef, MenuSaveBody, MenuView } from '~/types/menu';
+import type { MenuDef, MenuPhoto, MenuSaveBody, MenuView } from '~/types/menu';
+import type { Charge, ChargeTotals, ChargesView, PayResult, SimulatedOutcome } from '~/types/payments';
+import { safeImageUrl } from '~/utils/format';
 import type {
   GuestDraft, HomeSection, PortalEventDetail, PortalEventRow, PortalGuest, PortalMe, UnseatedGuest,
 } from '~/types/portal';
@@ -96,6 +98,10 @@ export const normaliseMenu = (raw: MenuView): MenuView => ({
         allergens: list<string>(option.allergens),
         extra_price: text(option.extra_price),
         is_active: option.is_active !== false,
+        // Only http(s) addresses reach an <img>.
+        photos: list<MenuPhoto>(option.photos)
+          .map(photo => ({ id: String(photo?.id ?? ''), url: safeImageUrl(photo?.url) ?? '' }))
+          .filter(photo => photo.url !== ''),
       })),
     })),
   })),
@@ -117,6 +123,43 @@ export const normaliseMenu = (raw: MenuView): MenuView => ({
     plates: list<MenuView['summary']['plates'][number]>(raw.summary?.plates),
     estimated_total: text(raw.summary?.estimated_total),
   },
+});
+
+const money = (value: unknown): string => (value === null || value === undefined || value === '' ? '0.00' : String(value));
+
+const normaliseCharge = (raw: Charge): Charge => ({
+  ...raw,
+  description: String(raw.description ?? ''),
+  amount: money(raw.amount),
+  currency: text(raw.currency),
+  due_on: text(raw.due_on),
+  state: raw.state === 'paid' || raw.state === 'cancelled' ? raw.state : 'pending',
+  overdue: raw.overdue === true,
+  paid_at: text(raw.paid_at),
+  paid_via: raw.paid_via === 'portal' || raw.paid_via === 'manual' ? raw.paid_via : null,
+  reference: text(raw.reference),
+});
+
+const normaliseTotals = (raw: Partial<ChargeTotals> | null | undefined): ChargeTotals => ({
+  total: money(raw?.total),
+  paid: money(raw?.paid),
+  outstanding: money(raw?.outstanding),
+  overdue: money(raw?.overdue),
+});
+
+/** The charges with every part filled in (root docs/31 §4.4). Cancelled ones never reach the screen. */
+export const normaliseCharges = (raw: ChargesView): ChargesView => ({
+  simulated: raw.simulated !== false,
+  currency: text(raw.currency),
+  charges: list<Charge>(raw.charges).map(normaliseCharge).filter(charge => charge.state !== 'cancelled'),
+  totals: normaliseTotals(raw.totals),
+});
+
+export const normalisePayResult = (raw: PayResult): PayResult => ({
+  outcome: raw.outcome === 'succeeded' ? 'succeeded' : 'declined',
+  reason: text(raw.reason),
+  charge: normaliseCharge(raw.charge),
+  totals: normaliseTotals(raw.totals),
 });
 
 /** A write that answers with the whole event (as the panel's do) is used as is; anything else is refetched. */
@@ -201,6 +244,16 @@ export class PortalService {
 
   async setGuestDish(tenant: string, eventId: string, guestId: string, groupId: string, optionId: string | null): Promise<MenuView> {
     return normaliseMenu(await this.repository.setGuestDishes(tenant, eventId, guestId, { [groupId]: optionId }));
+  }
+
+  /* ── charges (root docs/31 §4.4). A decline is a 200 with `outcome: declined`, not an error. ── */
+
+  async charges(tenant: string, eventId: string): Promise<ChargesView> {
+    return normaliseCharges(await this.repository.charges(tenant, eventId));
+  }
+
+  async payCharge(tenant: string, eventId: string, chargeId: string, simulate: SimulatedOutcome): Promise<PayResult> {
+    return normalisePayResult(await this.repository.payCharge(tenant, eventId, chargeId, simulate));
   }
 
   /** The furniture palette. Everything it lists is furniture; anything else is left out. */

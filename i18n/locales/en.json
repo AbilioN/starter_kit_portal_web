@@ -164,7 +164,8 @@
       "plan": "Plan",
       "guests": "Guests",
       "seating": "Seating",
-      "menu": "Menu"
+      "menu": "Menu",
+      "payments": "Payments"
     },
     "noModules": "There is nothing to arrange for this event in the portal."
   },
@@ -318,7 +319,9 @@
     "account_linked": "Your account is already linked to another contact of this business. Ask them to check.",
     "module_off": "This part of the event is no longer available.",
     "menu_locked": "The menu can no longer be changed.",
-    "menu_incomplete": "The menu is not complete yet:"
+    "menu_incomplete": "The menu is not complete yet:",
+    "charge_closed": "This charge is no longer open: it was paid or cancelled in the meantime.",
+    "payments_unavailable": "Payments are not available right now."
   },
   "menu": {
     "rule": {
@@ -406,6 +409,45 @@
       "saved": "Dish saved.",
       "change": "{course} for {name}"
     },
-    "retired": "No longer offered"
+    "retired": "No longer offered",
+    "gallery": {
+      "open": "Photos of {name}",
+      "counter": "{n} of {total}",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "alt": "{name}, photo {n}"
+    }
+  },
+  "payments": {
+    "banner": "Payments here are simulated: no money is charged.",
+    "totals": {
+      "total": "Total",
+      "paid": "Paid",
+      "outstanding": "Outstanding",
+      "overdue": "Overdue"
+    },
+    "state": {
+      "pending": "Pending",
+      "paid": "Paid",
+      "overdue": "Overdue",
+      "cancelled": "Cancelled"
+    },
+    "due": "Due {date}",
+    "noDueDate": "No due date",
+    "paidSimulated": "Paid on {date} (simulated)",
+    "paidManual": "Marked as paid by {business} on {date}",
+    "reference": "Reference {reference}",
+    "pay": "Pay",
+    "none": "{business} has not added any charge for this event yet.",
+    "paidToast": "Payment simulated. Reference {reference}.",
+    "dialog": {
+      "title": "Pay this charge",
+      "simulated": "Simulated payment: no money moves.",
+      "succeed": "Simulate a successful payment",
+      "decline": "Simulate a declined payment",
+      "succeeded": "The simulated payment went through, and the charge is marked as paid.",
+      "declined": "The simulated payment was declined. Nothing was charged and the charge is still pending.",
+      "reason": "Reason given: {reason}"
+    }
   }
 }

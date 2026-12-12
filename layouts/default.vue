@@ -61,6 +61,8 @@ const verifyLink = computed(() => ({ path: '/auth/verify', query: { email: accou
         </v-btn>
       </template>
 
+      <!-- Signed in too: the language is the account's, and the screen reloads in it (docs/31 §6). -->
+      <LanguageMenu v-if="signedIn" />
       <v-menu v-if="signedIn">
         <template #activator="{ props: menu }">
           <v-btn v-bind="menu" icon :aria-label="t('nav.account')" data-testid="account-menu">

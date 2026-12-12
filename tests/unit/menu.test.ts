@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { normaliseMenu } from '~/services/PortalService';
-import type { MenuDef, MenuGroup, MenuView } from '~/types/menu';
+import type { MenuDef, MenuGroup, MenuOption, MenuView } from '~/types/menu';
 import {
   adultMenus, canPick, chooseRule, dishGroups, guestDishLines, incompleteLines, isComplete, menuLock, plateSections, problemLines, pruneSelection,
   sameSelection, selectMenu, selectionProblems, showChildChoice, toggleOption,
 } from '~/utils/menu';
 
-const option = (id: string, tags: string[] = [], is_active = true) => ({ id, name: id.toUpperCase(), description: null, tags, allergens: [], extra_price: null, is_active });
+const option = (id: string, tags: string[] = [], is_active = true): MenuOption => ({ id, name: id.toUpperCase(), description: null, tags, allergens: [], extra_price: null, is_active, photos: [] });
 
 const starters: MenuGroup = { id: 'g-start', name: 'Starters', min_choices: 2, max_choices: 2, per_guest: false, is_active: true, options: [option('soup'), option('salad', ['vegan']), option('ham')] };
 const mains: MenuGroup = { id: 'g-main', name: 'Main course', min_choices: 1, max_choices: 2, per_guest: true, is_active: true, options: [option('veal'), option('fish'), option('risotto', ['vegetarian'])] };
@@ -215,7 +215,10 @@ describe('normaliseMenu', () => {
   it('fills defaults and reads PHP\'s empty list as an empty map', () => {
     const raw = {
       state: 'weird', version: '4', editable: true, closes_at: '', locked: false, currency: 'EUR',
-      menus: [{ id: 'm', name: 'M', price_per_person: '', groups: [{ id: 'g', name: 'G', min_choices: '1', max_choices: 0, options: [{ id: 'o', name: 'O' }] }] }],
+      menus: [{ id: 'm', name: 'M', price_per_person: '', groups: [{ id: 'g', name: 'G', min_choices: '1', max_choices: 0, options: [
+        { id: 'o', name: 'O' },
+        { id: 'p', name: 'P', photos: [{ id: 1, url: 'https://cdn.example/a.jpg' }, { id: 2, url: 'javascript:alert(1)' }, { id: 3, url: '' }] },
+      ] }] }],
       selection: { menu_id: 'm', options: [] },
       guests: [{ guest_id: 'a', name: 'A', dishes: [] }],
       summary: { adults: 2, plates: null, estimated_total: null },
@@ -227,7 +230,8 @@ describe('normaliseMenu', () => {
     expect(v.selection).toEqual({ menu_id: 'm', child_menu_id: null, options: {} });
     expect(v.menus[0]!.price_per_person).toBeNull();
     expect(v.menus[0]!.groups[0]).toMatchObject({ min_choices: 1, max_choices: 1, per_guest: false });
-    expect(v.menus[0]!.groups[0]!.options[0]).toMatchObject({ tags: [], allergens: [], extra_price: null, description: null });
+    expect(v.menus[0]!.groups[0]!.options[0]).toMatchObject({ tags: [], allergens: [], extra_price: null, description: null, photos: [] });
+    expect(v.menus[0]!.groups[0]!.options[1]!.photos).toEqual([{ id: '1', url: 'https://cdn.example/a.jpg' }]);
     expect(v.guests[0]).toMatchObject({ child: false, menu_id: null, dishes: {} });
     expect(v.summary).toEqual({ adults: 2, children: 0, plates: [], estimated_total: null });
   });

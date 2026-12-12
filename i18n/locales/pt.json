@@ -164,7 +164,8 @@
       "plan": "Planta",
       "guests": "Convidados",
       "seating": "Lugares",
-      "menu": "Menu"
+      "menu": "Menu",
+      "payments": "Pagamentos"
     },
     "noModules": "Não há nada a preparar para este evento no portal."
   },
@@ -318,7 +319,9 @@
     "account_linked": "A sua conta já está ligada a outro contacto deste negócio. Peça-lhes que verifiquem.",
     "module_off": "Esta parte do evento já não está disponível.",
     "menu_locked": "O menu já não pode ser alterado.",
-    "menu_incomplete": "O menu ainda não está completo:"
+    "menu_incomplete": "O menu ainda não está completo:",
+    "charge_closed": "Este pagamento já não está em aberto: foi pago ou cancelado entretanto.",
+    "payments_unavailable": "Os pagamentos não estão disponíveis de momento."
   },
   "menu": {
     "rule": {
@@ -406,6 +409,45 @@
       "saved": "Prato guardado.",
       "change": "{course} de {name}"
     },
-    "retired": "Já não disponível"
+    "retired": "Já não disponível",
+    "gallery": {
+      "open": "Fotografias de {name}",
+      "counter": "{n} de {total}",
+      "previous": "Fotografia anterior",
+      "next": "Fotografia seguinte",
+      "alt": "{name}, fotografia {n}"
+    }
+  },
+  "payments": {
+    "banner": "Os pagamentos aqui são simulados: nenhum dinheiro é cobrado.",
+    "totals": {
+      "total": "Total",
+      "paid": "Pago",
+      "outstanding": "Em falta",
+      "overdue": "Em atraso"
+    },
+    "state": {
+      "pending": "Pendente",
+      "paid": "Pago",
+      "overdue": "Em atraso",
+      "cancelled": "Cancelado"
+    },
+    "due": "Vence a {date}",
+    "noDueDate": "Sem data de vencimento",
+    "paidSimulated": "Pago a {date} (simulado)",
+    "paidManual": "Marcado como pago por {business} a {date}",
+    "reference": "Referência {reference}",
+    "pay": "Pagar",
+    "none": "{business} ainda não adicionou nenhum pagamento a este evento.",
+    "paidToast": "Pagamento simulado. Referência {reference}.",
+    "dialog": {
+      "title": "Pagar este valor",
+      "simulated": "Pagamento simulado: nenhum dinheiro é movimentado.",
+      "succeed": "Simular um pagamento bem-sucedido",
+      "decline": "Simular um pagamento recusado",
+      "succeeded": "O pagamento simulado foi aceite e o valor ficou marcado como pago.",
+      "declined": "O pagamento simulado foi recusado. Nada foi cobrado e o valor continua pendente.",
+      "reason": "Motivo indicado: {reason}"
+    }
   }
 }

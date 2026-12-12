@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDeadline } from '~/utils/format';
+import { formatDeadline, formatYmd } from '~/utils/format';
 
 const now = new Date(2027, 0, 15);
 
@@ -24,5 +24,14 @@ describe('formatDeadline (the venue\'s wall-clock time)', () => {
   it('follows the locale, and is empty without a deadline', () => {
     expect(formatDeadline('2027-05-14T00:00:00+01:00', 'pt-PT', now)).toBe('13 de maio');
     expect(formatDeadline(null, 'en', now)).toBe('');
+  });
+});
+
+describe('formatYmd (a due date, as written)', () => {
+  it('shows the day written, never moved by a zone, and passes through anything else', () => {
+    expect(formatYmd('2027-03-01', 'en-GB')).toBe('1 Mar 2027');
+    expect(formatYmd('2027-12-31', 'en-GB')).toBe('31 Dec 2027');
+    expect(formatYmd(null, 'en')).toBe('');
+    expect(formatYmd('soon', 'en')).toBe('soon');
   });
 });

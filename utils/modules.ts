@@ -1,12 +1,12 @@
 import type { PortalEventDetail, PortalModule } from '~/types/portal';
 
 /**
- * Which tabs an event screen draws (root docs/30 §3.3, §6): one per module
+ * Which tabs an event screen draws (root docs/30 §3.3, §6; docs/31 §4.3): one per module
  * the server lists, in its order, skipping types this app does not know.
  * An event without `modules` comes from a server older than docs/30 and
  * gets the three tabs it always had, editable as `can` says.
  */
-export const EVENT_TABS = ['plan', 'guests', 'seating', 'menu'] as const;
+export const EVENT_TABS = ['plan', 'guests', 'seating', 'menu', 'payments'] as const;
 export type EventTab = typeof EVENT_TABS[number];
 
 export interface EventTabSpec {

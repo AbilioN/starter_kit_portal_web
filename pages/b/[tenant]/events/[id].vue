@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import EventGuestsTab from '~/components/event/EventGuestsTab.vue';
 import EventMenuTab from '~/components/event/EventMenuTab.vue';
+import EventPaymentsTab from '~/components/event/EventPaymentsTab.vue';
 import EventPlanTab from '~/components/event/EventPlanTab.vue';
 import EventSeatingTab from '~/components/event/EventSeatingTab.vue';
 import { formatDateTime, formatEventDates } from '~/utils/format';
@@ -9,7 +10,7 @@ import { eventTabs, tabSpec, type EventTab } from '~/utils/modules';
 /**
  * One event (docs/29 §6 screen 4). Its tabs are the modules the business
  * switched on (root docs/30 §3.3, §6), in the server's order: Plan, Guests,
- * Seating, Menu. A server older than docs/30 sends no `modules`, and the
+ * Seating, Menu, Payments (docs/31 §4.3). A server older than docs/30 sends no `modules`, and the
  * three tabs come from `can`. The tab is kept in the URL, so a reload or a
  * shared link lands on it. Visited tabs stay mounted underneath the others,
  * which keeps unsaved furniture while the person checks the guest list.
@@ -20,6 +21,7 @@ const router = useRouter();
 const store = usePortalEvent();
 const business = useBusiness();
 const menu = useEventMenu({ onEventChanged: () => { void store.reload(); } });
+const charges = useEventCharges({ onEventChanged: () => { void store.reload(); } });
 
 const tenant = computed(() => String(route.params.tenant));
 const id = computed(() => String(route.params.id));
@@ -36,6 +38,7 @@ const TAB_ICON: Record<EventTab, string> = {
   guests: 'mdi-account-group-outline',
   seating: 'mdi-seat-outline',
   menu: 'mdi-silverware-fork-knife',
+  payments: 'mdi-credit-card-clock-outline',
 };
 
 /** The tab in the URL when the event has it, else the first one. */
@@ -58,6 +61,24 @@ watch([hasMenu, () => detail.value?.id], ([on, eventId]) => {
 
 watch(guestsKey, (now, before) => {
   if (hasMenu.value && menu.view.value && before !== undefined && now !== before) void menu.reload();
+});
+
+/* The charges, when the payments module is on (docs/31 §4.3). */
+const hasPayments = computed(() => has('payments'));
+watch([hasPayments, () => detail.value?.id], ([on, eventId]) => {
+  if (on && eventId && (charges.eventId.value !== eventId || !charges.view.value)) void charges.load(tenant.value, eventId);
+}, { immediate: true });
+
+/*
+ * After a language switch, everything the business wrote comes back in the
+ * new language (docs/31 §2.3): the event, the menu (an unsaved draft is
+ * kept; its ids do not change) and the charges' descriptions.
+ */
+useOnLocaleChange(async () => {
+  if (!detail.value) return;
+  await store.reload();
+  if (hasMenu.value && menu.view.value) await menu.reload();
+  if (hasPayments.value && charges.view.value) await charges.reload();
 });
 
 const brandName = computed(() => business.brand.value?.name || tenant.value);
@@ -119,6 +140,9 @@ const closed = computed(() => detail.value?.state === 'released' || (!!detail.va
         </v-window-item>
         <v-window-item v-if="hasMenu" value="menu">
           <EventMenuTab :menu="menu" :event="store" :business="brandName" />
+        </v-window-item>
+        <v-window-item v-if="hasPayments" value="payments">
+          <EventPaymentsTab :charges="charges" :editable="editable('payments')" :business="brandName" />
         </v-window-item>
       </v-window>
     </template>
