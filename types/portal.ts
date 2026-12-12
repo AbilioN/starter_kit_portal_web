@@ -1,4 +1,5 @@
 import type { PlanDocument, PlanSummary } from '~/types/plans';
+import type { Relationship } from '~/types/proposals';
 
 /**
  * A business's portal API (root docs/29 §5.7), reached with a portal token.
@@ -11,9 +12,17 @@ export interface PortalMe {
   locale: string;
   contact: { id: string; name: string };
   business: { name: string; logo_url: string | null; primary_color: string | null };
+  /**
+   * Root docs/32 §5.1: a `prospect` reaches only the home and the
+   * proposals; a `client` reaches everything. Absent on an older CRM.
+   */
+  relationship?: Relationship;
 }
 
-/** `GET /home`: the screens, in order. Unknown types are skipped. */
+/**
+ * `GET /home`: the screens, in order (`events`, `proposals`). Unknown types
+ * are skipped. A prospect's home lists only `proposals`, or nothing.
+ */
 export interface HomeSection {
   type: string;
   title?: string;

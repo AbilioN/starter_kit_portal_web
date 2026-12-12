@@ -1,4 +1,4 @@
-import { codeFor } from './mailpit';
+import { codeFor, mailbox } from './mailpit';
 import { PLATFORM_URL, unique, until } from './env';
 
 type Json = Record<string, any>;
@@ -34,9 +34,9 @@ const send = async (method: string, path: string, body?: Json, token?: string, h
 export const registerVerified = async (name = `Client ${unique()}`): Promise<Person> => {
   const email = `client-${unique()}@example.test`;
   const password = 'correct horse battery';
-  const since = new Date(Date.now() - 1000);
+  const before = await mailbox(email);
   await send('POST', '/v1/auth/register', { name, email, password, locale: 'en' });
-  const session = await send('POST', '/v1/auth/verify', { email, code: await codeFor(email, since) });
+  const session = await send('POST', '/v1/auth/verify', { email, code: await codeFor(email, before) });
   return { name, email, password, accessToken: session.access_token };
 };
 

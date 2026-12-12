@@ -23,15 +23,19 @@ export const usePortalEvent = () => {
   /** The machine reason of the last refusal (`released`, `seat_taken`, …). */
   const code = ref<string | null>(null);
   const missing = ref(false);
+  /** Why the event could not be loaded: a prospect's 403 `not_a_client` reads differently (root docs/32 §5.1). */
+  const failure = ref<unknown>(null);
 
   const load = async (business: string, id: string): Promise<void> => {
     tenant.value = business;
     loading.value = true;
     error.value = null;
     missing.value = false;
+    failure.value = null;
     try {
       detail.value = await $services.portal.event(business, id);
     } catch (e) {
+      failure.value = e;
       if (e instanceof ApiError && (e.status === 404 || e.status === 403)) missing.value = true;
       error.value = describe(e);
     } finally {
@@ -116,7 +120,7 @@ export const usePortalEvent = () => {
   };
 
   return {
-    tenant, detail, loading, saving, error, code, missing,
+    tenant, detail, loading, saving, error, code, missing, failure,
     load, reload, addGuests, updateGuest, removeGuest, seat, savePlan,
   };
 };

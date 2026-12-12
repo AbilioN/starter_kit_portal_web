@@ -82,7 +82,8 @@
       "signInFirst": "Sign in or create an account to send {name} a message.",
       "verifyFirst": "Confirm your e-mail address ({email}) before sending a message.",
       "alreadySent": "You already wrote to this business. You can send another message.",
-      "alreadyClient": "You are a client of {name}."
+      "alreadyClient": "You are a client of {name}.",
+      "openProspect": "See what {name} sent you"
     }
   },
   "kinds": {
@@ -109,7 +110,8 @@
     "explain": {
       "client": "Your events, guests and seating with {name}.",
       "interested": "{name} has your message and will get back to you.",
-      "ended": "Your access to {name} has ended."
+      "ended": "Your access to {name} has ended.",
+      "prospect": "Read and answer the proposals {name} sends you."
     }
   },
   "business": {
@@ -144,7 +146,7 @@
     "events": "Your events",
     "seeAll": "See all",
     "noEvents": "No events yet.",
-    "empty": "Nothing to show yet.",
+    "empty": "Nothing here yet.",
     "back": "Home"
   },
   "event": {
@@ -303,7 +305,7 @@
     "email_taken": "An account with this e-mail already exists.",
     "invalid_code": "That code is not right, or it has expired. Ask for a new one.",
     "email_not_verified": "Confirm your e-mail address first.",
-    "not_a_client": "You are not a client of this business.",
+    "not_a_client": "Available once you are a client of this business.",
     "invitation_expired": "This invitation has expired.",
     "invitation_used": "This invitation was already accepted by someone else.",
     "released": "This event is closed: it can no longer be changed.",
@@ -448,6 +450,99 @@
       "succeeded": "The simulated payment went through, and the charge is marked as paid.",
       "declined": "The simulated payment was declined. Nothing was charged and the charge is still pending.",
       "reason": "Reason given: {reason}"
+    }
+  },
+  "prospect": {
+    "intro": "Here you can read and answer the proposals {name} sends you. Once you accept one, your event appears here too.",
+    "gateTitle": "Available once you are a client",
+    "gateBody": "{name} opens this part of the portal once you are their client. Until then, you can read and answer the proposals they send you."
+  },
+  "proposals": {
+    "title": "Proposals",
+    "none": "{name} has not sent you a proposal yet.",
+    "back": "Proposals",
+    "numberVersion": "{number} · version {version}",
+    "validUntil": "Valid until {date}",
+    "expiredOn": "Expired on {date}",
+    "acceptedOn": "Accepted on {date}",
+    "sentOn": "Sent on {date}",
+    "state": {
+      "sent": "Waiting for you",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "expired": "Expired"
+    },
+    "missing": "This proposal is no longer available. {name} may have replaced it with a new version.",
+    "event": {
+      "title": "Your event",
+      "space": "Space",
+      "dates": "Dates",
+      "guests": "Estimated guests",
+      "guestsCount": "{n} guests"
+    },
+    "lines": {
+      "title": "What is included",
+      "description": "Description",
+      "quantity": "Quantity",
+      "unitPrice": "Unit price",
+      "total": "Total",
+      "times": "{quantity} × {price}"
+    },
+    "totals": {
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "tax": "Tax ({rate}%)",
+      "total": "Total"
+    },
+    "schedule": {
+      "title": "Payment schedule",
+      "hint": "How the total is paid if you accept.",
+      "due": "Due {date}",
+      "noDate": "No due date"
+    },
+    "terms": {
+      "title": "Terms and conditions",
+      "none": "This proposal has no separate terms."
+    },
+    "pdf": {
+      "open": "Open the PDF",
+      "openSigned": "Open the signed copy",
+      "loading": "Opening the document…",
+      "elsewhere": "If the document does not appear here, look for it in your downloads."
+    },
+    "accept": {
+      "action": "Accept and sign",
+      "title": "Accept and sign",
+      "lead": "By signing, you accept this proposal and its terms. {name} keeps a record of your name, the date and time, and the document you were shown.",
+      "name": "Your full name",
+      "agree": "I have read and accept this proposal and its terms",
+      "fingerprint": "Document fingerprint (SHA-256): {hash}",
+      "noDocument": "The document is not ready yet. Try again in a moment.",
+      "done": "Proposal accepted and signed.",
+      "nowClient": "You are now a client of {name}. Your event is in your portal.",
+      "goHome": "Go to your portal"
+    },
+    "decline": {
+      "action": "Decline",
+      "title": "Decline this proposal",
+      "lead": "{name} is told that you declined. You can tell them why, if you like.",
+      "reason": "Reason (optional)",
+      "confirm": "Decline the proposal",
+      "done": "Proposal declined."
+    },
+    "status": {
+      "acceptedPortal": "Accepted and signed by {signer} on {date}.",
+      "acceptedStaff": "Accepted by {signer} on {date}, recorded by {name}.",
+      "declined": "You declined this proposal.",
+      "declineReason": "Your reason: {reason}",
+      "expired": "This proposal expired on {date}. Ask {name} for a new one.",
+      "answerHint": "Read the proposal and its terms, then accept and sign it, or decline it."
+    },
+    "refused": {
+      "proposal_changed": "This proposal changed since you opened it. It was reloaded: read it again before signing.",
+      "proposal_expired": "This proposal has expired, so it can no longer be accepted. Ask the business for a new one.",
+      "proposal_closed": "This proposal is no longer open: it was withdrawn, accepted or declined in the meantime.",
+      "date_taken": "The date is no longer available; the business has been told. Nothing was signed."
     }
   }
 }

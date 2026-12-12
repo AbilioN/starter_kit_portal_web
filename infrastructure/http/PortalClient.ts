@@ -1,4 +1,4 @@
-import { ApiError, sendJson, unwrapEnvelope, withTenantQuery, type FetchFn, type HttpMethod } from '~/infrastructure/http/request';
+import { ApiError, sendForBlob, sendJson, unwrapEnvelope, withTenantQuery, type FetchFn, type HttpMethod } from '~/infrastructure/http/request';
 import type { PortalToken } from '~/types/platform';
 
 /**
@@ -10,8 +10,9 @@ import type { PortalToken } from '~/types/platform';
  * expire. A CRM 401 means the token is no longer accepted (expired early,
  * keys rotated): it is minted again once and the call repeated once.
  *
- * A 403 `not_a_client` is not retried: access to that business has ended,
- * and the screen says so.
+ * A 403 `not_a_client` is not retried. For a client it means access to
+ * that business has ended; for a prospect (root docs/32 §5.1) it means the
+ * screen is only for clients. The screen says which.
  */
 export interface PortalClientOptions {
   /** Asks the platform for a token (goes through the session's own refresh). */
@@ -97,16 +98,35 @@ export class PortalClient {
     return this.request<T>(tenant, 'DELETE', path);
   }
 
-  async request<T>(tenant: string, method: HttpMethod, path: string, body?: unknown): Promise<T> {
+  request<T>(tenant: string, method: HttpMethod, path: string, body?: unknown): Promise<T> {
+    return this.withToken(tenant, token => this.send<T>(token, method, path, body));
+  }
+
+  /**
+   * A file from the portal API (a proposal's PDF, root docs/32 §5.2), with
+   * the portal token, as bytes. The screens open it from memory: the raw
+   * address needs the token, so a plain link to it would be refused.
+   */
+  blob(tenant: string, path: string, accept = 'application/pdf'): Promise<Blob> {
+    return this.withToken(tenant, token => sendForBlob(this.fetchFn, {
+      url: this.url(token, path),
+      token: token.token,
+      accept,
+      headers: this.languageHeader(),
+    }));
+  }
+
+  /** Runs a call with the business's token; a CRM 401 mints again once and repeats it once. */
+  private async withToken<T>(tenant: string, call: (token: CachedPortalToken) => Promise<T>): Promise<T> {
     let token = await this.token(tenant);
     try {
-      return await this.send<T>(token, method, path, body);
+      return await call(token);
     } catch (e) {
       if (!(e instanceof ApiError) || e.status !== 401) throw e;
       this.cache.delete(tenant);
       token = await this.token(tenant, true);
     }
-    return this.send<T>(token, method, path, body);
+    return call(token);
   }
 
   /**
@@ -128,14 +148,18 @@ export class PortalClient {
     return withTenantQuery(`${token.apiBaseUrl}${path}`, token.tenant, this.options.localTenantQuery);
   }
 
-  private async send<T>(token: CachedPortalToken, method: HttpMethod, path: string, body?: unknown): Promise<T> {
+  private languageHeader(): Record<string, string> {
     const locale = this.options.locale?.();
+    return locale ? { 'Accept-Language': locale } : {};
+  }
+
+  private async send<T>(token: CachedPortalToken, method: HttpMethod, path: string, body?: unknown): Promise<T> {
     const answer = await sendJson<unknown>(this.fetchFn, {
       method,
       url: this.url(token, path),
       body,
       token: token.token,
-      headers: locale ? { 'Accept-Language': locale } : {},
+      headers: this.languageHeader(),
     });
     return unwrapEnvelope<T>(answer);
   }

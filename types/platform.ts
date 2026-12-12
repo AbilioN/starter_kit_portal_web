@@ -54,7 +54,11 @@ export interface MyBusiness {
   tenant: string;
   level: LinkLevel;
   business: Partial<DirectoryBusiness> & { name: string };
-  /** Only at `client`. */
+  /**
+   * Present when the business's portal opens for this person: at `client`,
+   * and since root docs/32 §5.1 at `interested` too (prospect mode: only
+   * the proposals). Never at `ended`.
+   */
   portal: { api_base_url: string; tenant: string } | null;
 }
 

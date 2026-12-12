@@ -82,7 +82,8 @@
       "signInFirst": "Inicia sesión o crea una cuenta para escribir a {name}.",
       "verifyFirst": "Confirma tu dirección de correo ({email}) antes de enviar un mensaje.",
       "alreadySent": "Ya escribiste a esta empresa. Puedes enviar otro mensaje.",
-      "alreadyClient": "Eres cliente de {name}."
+      "alreadyClient": "Eres cliente de {name}.",
+      "openProspect": "Ver lo que te ha enviado {name}"
     }
   },
   "kinds": {
@@ -109,7 +110,8 @@
     "explain": {
       "client": "Tus eventos, invitados y asientos con {name}.",
       "interested": "{name} recibió tu mensaje y te responderá.",
-      "ended": "Tu acceso a {name} ha finalizado."
+      "ended": "Tu acceso a {name} ha finalizado.",
+      "prospect": "Lee y responde a las propuestas que te envía {name}."
     }
   },
   "business": {
@@ -144,7 +146,7 @@
     "events": "Tus eventos",
     "seeAll": "Ver todos",
     "noEvents": "Todavía no hay eventos.",
-    "empty": "Todavía no hay nada que mostrar.",
+    "empty": "Todavía no hay nada aquí.",
     "back": "Inicio"
   },
   "event": {
@@ -303,7 +305,7 @@
     "email_taken": "Ya existe una cuenta con este correo.",
     "invalid_code": "El código no es correcto o ha caducado. Pide uno nuevo.",
     "email_not_verified": "Confirma primero tu dirección de correo.",
-    "not_a_client": "No eres cliente de esta empresa.",
+    "not_a_client": "Disponible cuando seas cliente de esta empresa.",
     "invitation_expired": "Esta invitación ha caducado.",
     "invitation_used": "Otra persona ya aceptó esta invitación.",
     "released": "Este evento está cerrado: ya no se puede cambiar.",
@@ -448,6 +450,99 @@
       "succeeded": "El pago simulado se ha realizado y el cobro queda marcado como pagado.",
       "declined": "El pago simulado ha sido rechazado. No se ha cobrado nada y el cobro sigue pendiente.",
       "reason": "Motivo indicado: {reason}"
+    }
+  },
+  "prospect": {
+    "intro": "Aquí puedes leer y responder a las propuestas que te envía {name}. Cuando aceptes una, tu evento también aparecerá aquí.",
+    "gateTitle": "Disponible cuando seas cliente",
+    "gateBody": "{name} abre esta parte del portal cuando pasas a ser su cliente. Mientras tanto, puedes leer y responder a las propuestas que te envíe."
+  },
+  "proposals": {
+    "title": "Propuestas",
+    "none": "{name} todavía no te ha enviado ninguna propuesta.",
+    "back": "Propuestas",
+    "numberVersion": "{number} · versión {version}",
+    "validUntil": "Válida hasta el {date}",
+    "expiredOn": "Caducó el {date}",
+    "acceptedOn": "Aceptada el {date}",
+    "sentOn": "Enviada el {date}",
+    "state": {
+      "sent": "Esperando tu respuesta",
+      "accepted": "Aceptada",
+      "declined": "Rechazada",
+      "expired": "Caducada"
+    },
+    "missing": "Esta propuesta ya no está disponible. Puede que {name} la haya sustituido por una nueva versión.",
+    "event": {
+      "title": "Tu evento",
+      "space": "Espacio",
+      "dates": "Fechas",
+      "guests": "Invitados previstos",
+      "guestsCount": "{n} invitados"
+    },
+    "lines": {
+      "title": "Qué incluye",
+      "description": "Descripción",
+      "quantity": "Cantidad",
+      "unitPrice": "Precio unitario",
+      "total": "Total",
+      "times": "{quantity} × {price}"
+    },
+    "totals": {
+      "subtotal": "Subtotal",
+      "discount": "Descuento",
+      "tax": "Impuestos ({rate} %)",
+      "total": "Total"
+    },
+    "schedule": {
+      "title": "Calendario de pagos",
+      "hint": "Cómo se paga el total si aceptas.",
+      "due": "Vence el {date}",
+      "noDate": "Sin fecha de vencimiento"
+    },
+    "terms": {
+      "title": "Términos y condiciones",
+      "none": "Esta propuesta no tiene términos aparte."
+    },
+    "pdf": {
+      "open": "Abrir el PDF",
+      "openSigned": "Abrir la copia firmada",
+      "loading": "Abriendo el documento…",
+      "elsewhere": "Si el documento no aparece aquí, búscalo en tus descargas."
+    },
+    "accept": {
+      "action": "Aceptar y firmar",
+      "title": "Aceptar y firmar",
+      "lead": "Al firmar, aceptas esta propuesta y sus términos. {name} guarda un registro de tu nombre, la fecha y la hora, y el documento que se te mostró.",
+      "name": "Tu nombre completo",
+      "agree": "He leído y acepto esta propuesta y sus términos",
+      "fingerprint": "Huella del documento (SHA-256): {hash}",
+      "noDocument": "El documento aún no está listo. Inténtalo de nuevo en un momento.",
+      "done": "Propuesta aceptada y firmada.",
+      "nowClient": "Ya eres cliente de {name}. Tu evento está en tu portal.",
+      "goHome": "Ir a tu portal"
+    },
+    "decline": {
+      "action": "Rechazar",
+      "title": "Rechazar esta propuesta",
+      "lead": "{name} sabrá que la has rechazado. Si quieres, puedes decirle por qué.",
+      "reason": "Motivo (opcional)",
+      "confirm": "Rechazar la propuesta",
+      "done": "Propuesta rechazada."
+    },
+    "status": {
+      "acceptedPortal": "Aceptada y firmada por {signer} el {date}.",
+      "acceptedStaff": "Aceptada por {signer} el {date}, registrada por {name}.",
+      "declined": "Has rechazado esta propuesta.",
+      "declineReason": "Tu motivo: {reason}",
+      "expired": "Esta propuesta caducó el {date}. Pide una nueva a {name}.",
+      "answerHint": "Lee la propuesta y sus términos; después, acéptala y fírmala, o recházala."
+    },
+    "refused": {
+      "proposal_changed": "Esta propuesta ha cambiado desde que la abriste. Se ha vuelto a cargar: léela de nuevo antes de firmar.",
+      "proposal_expired": "Esta propuesta ha caducado y ya no se puede aceptar. Pide una nueva a la empresa.",
+      "proposal_closed": "Esta propuesta ya no está abierta: se retiró, se aceptó o se rechazó mientras tanto.",
+      "date_taken": "La fecha ya no está disponible; se ha avisado a la empresa. No se ha firmado nada."
     }
   }
 }

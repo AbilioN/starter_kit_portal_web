@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { Crm } from './support/crm';
 import { TENANT, unique } from './support/env';
-import { codeFor } from './support/mailpit';
+import { codeFor, mailbox } from './support/mailpit';
 import { listed } from './support/platform';
 
 /**
@@ -38,7 +38,7 @@ test('a visitor creates an account, confirms the e-mail and writes to a business
   await expect(page.getByTestId('inquiry-signed-out')).toBeVisible();
   await page.getByTestId('inquiry-register').click();
 
-  const since = new Date(Date.now() - 1000);
+  const before = await mailbox(email);
   await page.getByTestId('register-name').locator('input').fill(`Visitor ${run}`);
   await page.getByTestId('register-email').locator('input').fill(email);
   await page.getByTestId('register-password').locator('input').fill('correct horse battery');
@@ -47,7 +47,7 @@ test('a visitor creates an account, confirms the e-mail and writes to a business
   // The code from the e-mail; back on the business afterwards.
   await expect(page).toHaveURL(/\/auth\/verify/);
   await expect(page.getByTestId('verify-sent')).toBeVisible();
-  await page.getByTestId('verify-code').locator('input').fill(await codeFor(email, since));
+  await page.getByTestId('verify-code').locator('input').fill(await codeFor(email, before));
   await page.getByTestId('verify-submit').click();
   await expect(page).toHaveURL(new RegExp(`/directory/${TENANT}$`));
 

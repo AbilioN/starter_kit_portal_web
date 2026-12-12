@@ -2,6 +2,7 @@ import type { PortalClient } from '~/infrastructure/http/PortalClient';
 import type { MenuSaveBody, MenuView } from '~/types/menu';
 import type { ChargesView, PayResult, SimulatedOutcome } from '~/types/payments';
 import type { PlanDocument, PlanElementType } from '~/types/plans';
+import type { AcceptBody, ProposalDetail, ProposalRow, Relationship } from '~/types/proposals';
 import type { GuestDraft, HomeSection, PortalEventDetail, PortalEventRow, PortalGuest, PortalMe } from '~/types/portal';
 
 /**
@@ -84,6 +85,29 @@ export class PortalRepository {
   /** A simulation: `simulate` says which outcome to pretend. No card or bank data exists anywhere. */
   payCharge(tenant: string, eventId: string, chargeId: string, simulate: SimulatedOutcome) {
     return this.http.post<PayResult>(tenant, `/events/${seg(eventId)}/charges/${seg(chargeId)}/pay`, { simulate });
+  }
+
+  /* Proposals, which are also the contract (root docs/32 §5.2). A prospect reaches these and nothing else. */
+
+  proposals(tenant: string) {
+    return this.http.get<ProposalRow[] | { proposals: ProposalRow[] }>(tenant, '/proposals');
+  }
+
+  proposal(tenant: string, id: string) {
+    return this.http.get<ProposalDetail>(tenant, `/proposals/${seg(id)}`);
+  }
+
+  acceptProposal(tenant: string, id: string, body: AcceptBody) {
+    return this.http.post<ProposalDetail & { relationship?: Relationship }>(tenant, `/proposals/${seg(id)}/accept`, body);
+  }
+
+  declineProposal(tenant: string, id: string, reason: string | null) {
+    return this.http.post<ProposalDetail>(tenant, `/proposals/${seg(id)}/decline`, reason ? { reason } : {});
+  }
+
+  /** The document as sent (`pdf`) or with its acceptance page (`signed-pdf`), as bytes. */
+  proposalPdf(tenant: string, id: string, which: 'pdf' | 'signed-pdf') {
+    return this.http.blob(tenant, `/proposals/${seg(id)}/${which}`);
   }
 
   /** `{ <group_id>: <option_id> | null }`: null goes back to the suggestion. */

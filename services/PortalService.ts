@@ -6,6 +6,11 @@ import type { PlanConflict, PlanDocument, PlanElementType } from '~/types/plans'
 import type { MenuDef, MenuPhoto, MenuSaveBody, MenuView } from '~/types/menu';
 import type { Charge, ChargeTotals, ChargesView, PayResult, SimulatedOutcome } from '~/types/payments';
 import { safeImageUrl } from '~/utils/format';
+import {
+  PROPOSAL_STATES,
+  type AcceptResult, type ProposalAcceptance, type ProposalDetail, type ProposalEvent, type ProposalLine,
+  type ProposalRow, type ProposalScheduleItem, type ProposalState, type Relationship,
+} from '~/types/proposals';
 import type {
   GuestDraft, HomeSection, PortalEventDetail, PortalEventRow, PortalGuest, PortalMe, UnseatedGuest,
 } from '~/types/portal';
@@ -162,6 +167,104 @@ export const normalisePayResult = (raw: PayResult): PayResult => ({
   totals: normaliseTotals(raw.totals),
 });
 
+const isProposalState = (value: unknown): value is ProposalState =>
+  typeof value === 'string' && (PROPOSAL_STATES as readonly string[]).includes(value);
+
+const day = (value: unknown): string | null => {
+  const v = text(value);
+  return v && /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 10) : v;
+};
+
+/**
+ * One proposal row (root docs/32 §5.2), or null for one the portal never
+ * shows: a draft, a withdrawn one, or a state this app does not know.
+ */
+export const normaliseProposalRow = (raw: Partial<ProposalRow> | null | undefined): ProposalRow | null => {
+  if (!raw || typeof raw.id !== 'string' || !isProposalState(raw.state)) return null;
+  return {
+    id: raw.id,
+    number: String(raw.number ?? ''),
+    version: Math.max(1, Number(raw.version ?? 1)),
+    title: String(raw.title ?? ''),
+    state: raw.state,
+    total: money(raw.total),
+    currency: text(raw.currency),
+    valid_until: day(raw.valid_until),
+    sent_at: text(raw.sent_at),
+    accepted_at: text(raw.accepted_at),
+  };
+};
+
+export const normaliseProposals = (raw: unknown): ProposalRow[] => {
+  const rows = Array.isArray(raw) ? raw : list<ProposalRow>((raw as { proposals?: unknown } | null)?.proposals);
+  return rows.map(row => normaliseProposalRow(row as Partial<ProposalRow>)).filter((row): row is ProposalRow => row !== null);
+};
+
+const normaliseEventOfProposal = (raw: unknown): ProposalEvent | null => {
+  if (!raw || typeof raw !== 'object') return null;
+  const v = raw as Record<string, unknown>;
+  // The space by its name; an object with a name is read too.
+  const space = typeof v.space === 'object' && v.space !== null ? text((v.space as { name?: unknown }).name) : text(v.space);
+  const guests = v.guests_estimate === null || v.guests_estimate === undefined || v.guests_estimate === '' ? null : Number(v.guests_estimate);
+  const event: ProposalEvent = {
+    space,
+    starts_on: day(v.starts_on),
+    ends_on: day(v.ends_on),
+    guests_estimate: guests !== null && Number.isFinite(guests) ? guests : null,
+  };
+  return event.space || event.starts_on || event.guests_estimate !== null ? event : null;
+};
+
+/** The proposal with every part filled in, so the screen may rely on them. */
+export const normaliseProposal = (raw: ProposalDetail): ProposalDetail => {
+  const row = normaliseProposalRow(raw);
+  if (!row) throw new ApiError('This proposal cannot be shown.', 404, 'not_found');
+  const acceptance = raw.acceptance as Partial<ProposalAcceptance> | null | undefined;
+  return {
+    ...row,
+    lines: list<ProposalLine>(raw.lines).map(line => ({
+      kind: String(line?.kind ?? 'custom'),
+      description: String(line?.description ?? ''),
+      quantity: text(line?.quantity) ?? '1',
+      unit_price: money(line?.unit_price),
+      total: money(line?.total),
+    })),
+    subtotal: money(raw.subtotal),
+    discount_total: money(raw.discount_total).replace(/^-/, ''),
+    tax_rate: text(raw.tax_rate),
+    tax_total: money(raw.tax_total),
+    event: normaliseEventOfProposal(raw.event),
+    schedule: list<ProposalScheduleItem>(raw.schedule).map(item => ({
+      description: String(item?.description ?? ''),
+      amount: money(item?.amount),
+      due_on: day(item?.due_on),
+    })),
+    terms: text(raw.terms),
+    pdf_url: text(raw.pdf_url),
+    pdf_sha256: text(raw.pdf_sha256),
+    signed_pdf_url: row.state === 'accepted' ? text(raw.signed_pdf_url) : null,
+    acceptance: acceptance && typeof acceptance.signer_name === 'string'
+      ? { signer_name: acceptance.signer_name, via: acceptance.via === 'staff' ? 'staff' : 'portal', accepted_at: text(acceptance.accepted_at) ?? row.accepted_at }
+      : null,
+    // Without `can` (it should always come), the state decides.
+    can: {
+      accept: raw.can ? raw.can.accept === true : row.state === 'sent',
+      decline: raw.can ? raw.can.decline === true : row.state === 'sent',
+    },
+    decline_reason: text(raw.decline_reason),
+  };
+};
+
+const relationshipOf = (value: unknown): Relationship | null =>
+  value === 'client' || value === 'prospect' ? value : null;
+
+/** `accept` answers the detail plus `relationship`; an envelope `{ proposal, relationship }` is read too. */
+export const normaliseAcceptResult = (raw: unknown): AcceptResult => {
+  const v = (raw ?? {}) as Record<string, unknown>;
+  const inner = v.proposal && typeof v.proposal === 'object' ? v.proposal as ProposalDetail : v as unknown as ProposalDetail;
+  return { proposal: normaliseProposal(inner), relationship: relationshipOf(v.relationship) };
+};
+
 /** A write that answers with the whole event (as the panel's do) is used as is; anything else is refetched. */
 const asEvent = (answer: unknown): PortalEventDetail | null => {
   const v = answer as Partial<PortalEventDetail> | null;
@@ -254,6 +357,34 @@ export class PortalService {
 
   async payCharge(tenant: string, eventId: string, chargeId: string, simulate: SimulatedOutcome): Promise<PayResult> {
     return normalisePayResult(await this.repository.payCharge(tenant, eventId, chargeId, simulate));
+  }
+
+  /* ── proposals (root docs/32 §5.2). Refusals are ApiErrors; useProposal reads their codes. ── */
+
+  async proposals(tenant: string): Promise<ProposalRow[]> {
+    return normaliseProposals(await this.repository.proposals(tenant));
+  }
+
+  async proposal(tenant: string, id: string): Promise<ProposalDetail> {
+    return normaliseProposal(await this.repository.proposal(tenant, id));
+  }
+
+  /** Signs it: the name typed, the box ticked, and the SHA-256 of the document that was shown. */
+  async acceptProposal(tenant: string, id: string, signerName: string, documentSha256: string): Promise<AcceptResult> {
+    return normaliseAcceptResult(await this.repository.acceptProposal(tenant, id, {
+      signer_name: signerName.trim(),
+      agree: true,
+      document_sha256: documentSha256,
+    }));
+  }
+
+  async declineProposal(tenant: string, id: string, reason: string | null): Promise<ProposalDetail> {
+    const trimmed = reason?.trim() ?? '';
+    return normaliseProposal(await this.repository.declineProposal(tenant, id, trimmed === '' ? null : trimmed));
+  }
+
+  proposalPdf(tenant: string, id: string, signed: boolean): Promise<Blob> {
+    return this.repository.proposalPdf(tenant, id, signed ? 'signed-pdf' : 'pdf');
   }
 
   /** The furniture palette. Everything it lists is furniture; anything else is left out. */

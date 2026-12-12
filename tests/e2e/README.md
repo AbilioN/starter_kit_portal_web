@@ -30,6 +30,12 @@ platform's `CORS_ORIGINS` names that origin and refuses any other.
   person's account, `support/mailpit.ts` reads the codes the platform
   e-mails. A person made through the API is verified the way the screen does
   it, with the code from Mailpit.
+- **"The e-mail this action sent" is the one not already in the mailbox.**
+  Take `mailbox(address)` before the action and pass it to `codeFor()` /
+  `invitationFor()`. Never compare timestamps: this machine's clock steps
+  backwards by a second or two every half minute (WSL2 syncing it), and a
+  reset code stamped by Mailpit before the moment the test asked for it was
+  skipped as old.
 - **The platform learns about the CRM through webhooks**, delivered from the
   CRM's outbox by Horizon's `platform` queue (and a sweep every minute).
   Anything that crosses that gap is waited for with `until()`, never a sleep.
@@ -39,4 +45,13 @@ platform's `CORS_ORIGINS` names that origin and refuses any other.
   and uploaded with `Crm.upload()`: no binary files in the repository.
 - `inquiry.spec.ts` runs on a phone viewport (the `phone` project); the rest
   on a desktop one. `menu.spec.ts` is root docs/30 §7, `payments.spec.ts`
-  docs/31 §7 (a second language, a dish gallery, simulated payments).
+  docs/31 §7 (a second language, a dish gallery, simulated payments),
+  `proposals.spec.ts` docs/32 §9 (a prospect opens the business, reads a
+  proposal, opens its PDF, accepts and signs it and becomes a client with
+  the event; a proposal replaced while signing; a decline with a reason).
+- **The CRM's own e-mails go to its log**, not to Mailpit, so the proposal
+  link the CRM e-mails is opened by its path (`/b/<tenant>/proposals/<id>`).
+- **Headless Chromium downloads a PDF instead of showing it**, and
+  Playwright reports an empty body for the CRM's chunked PDF read as a
+  blob. Assert the response (status, type, the bearer token) and read the
+  bytes from the new tab's `download`.

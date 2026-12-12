@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import NotYetClient from '~/components/NotYetClient.vue';
 import EventGuestsTab from '~/components/event/EventGuestsTab.vue';
 import EventMenuTab from '~/components/event/EventMenuTab.vue';
 import EventPaymentsTab from '~/components/event/EventPaymentsTab.vue';
@@ -27,6 +28,12 @@ const tenant = computed(() => String(route.params.tenant));
 const id = computed(() => String(route.params.id));
 
 watch([tenant, id], ([name, event]) => store.load(name, event), { immediate: true });
+
+/* A prospect opening an event (an old link, a typed address) is told it opens once they are a client (docs/32 §5.1). */
+const gate = ref(false);
+watch(() => store.failure.value, (failure) => {
+  gate.value = business.refusedAsNotClient(failure) === 'gate';
+});
 
 const detail = computed(() => store.detail.value);
 const tabs = computed(() => (detail.value ? eventTabs(detail.value) : []));
@@ -94,6 +101,8 @@ const closed = computed(() => detail.value?.state === 'released' || (!!detail.va
     </v-btn>
 
     <v-skeleton-loader v-if="store.loading.value && !detail" type="heading, image" />
+
+    <NotYetClient v-else-if="gate" :tenant="tenant" :name="brandName" />
 
     <v-card v-else-if="store.missing.value" elevation="0" border class="pa-6 text-center" data-testid="event-missing">
       <v-icon size="48" color="medium-emphasis">mdi-calendar-remove-outline</v-icon>

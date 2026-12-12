@@ -82,7 +82,8 @@
       "signInFirst": "Connectez-vous ou créez un compte pour écrire à {name}.",
       "verifyFirst": "Confirmez votre adresse e-mail ({email}) avant d'envoyer un message.",
       "alreadySent": "Vous avez déjà écrit à ce prestataire. Vous pouvez envoyer un autre message.",
-      "alreadyClient": "Vous êtes client de {name}."
+      "alreadyClient": "Vous êtes client de {name}.",
+      "openProspect": "Voir ce que {name} vous a envoyé"
     }
   },
   "kinds": {
@@ -109,7 +110,8 @@
     "explain": {
       "client": "Vos événements, invités et placements avec {name}.",
       "interested": "{name} a reçu votre message et vous répondra.",
-      "ended": "Votre accès à {name} a pris fin."
+      "ended": "Votre accès à {name} a pris fin.",
+      "prospect": "Lisez les propositions que {name} vous envoie et répondez-y."
     }
   },
   "business": {
@@ -144,7 +146,7 @@
     "events": "Vos événements",
     "seeAll": "Tout voir",
     "noEvents": "Aucun événement pour l'instant.",
-    "empty": "Rien à afficher pour l'instant.",
+    "empty": "Rien ici pour l'instant.",
     "back": "Accueil"
   },
   "event": {
@@ -303,7 +305,7 @@
     "email_taken": "Un compte existe déjà avec cet e-mail.",
     "invalid_code": "Ce code n'est pas bon ou a expiré. Demandez-en un nouveau.",
     "email_not_verified": "Confirmez d'abord votre adresse e-mail.",
-    "not_a_client": "Vous n'êtes pas client de ce prestataire.",
+    "not_a_client": "Disponible une fois que vous êtes client de ce prestataire.",
     "invitation_expired": "Cette invitation a expiré.",
     "invitation_used": "Quelqu'un d'autre a déjà accepté cette invitation.",
     "released": "Cet événement est clos : il ne peut plus être modifié.",
@@ -448,6 +450,99 @@
       "succeeded": "Le paiement simulé a abouti et le montant est marqué comme payé.",
       "declined": "Le paiement simulé a été refusé. Rien n'a été prélevé et le montant reste en attente.",
       "reason": "Motif indiqué : {reason}"
+    }
+  },
+  "prospect": {
+    "intro": "Ici, vous pouvez lire les propositions que {name} vous envoie et y répondre. Dès que vous en acceptez une, votre événement apparaît aussi ici.",
+    "gateTitle": "Disponible une fois client",
+    "gateBody": "{name} ouvre cette partie du portail une fois que vous êtes client. D'ici là, vous pouvez lire les propositions qu'il vous envoie et y répondre."
+  },
+  "proposals": {
+    "title": "Propositions",
+    "none": "{name} ne vous a encore envoyé aucune proposition.",
+    "back": "Propositions",
+    "numberVersion": "{number} · version {version}",
+    "validUntil": "Valable jusqu'au {date}",
+    "expiredOn": "Expirée le {date}",
+    "acceptedOn": "Acceptée le {date}",
+    "sentOn": "Envoyée le {date}",
+    "state": {
+      "sent": "En attente de votre réponse",
+      "accepted": "Acceptée",
+      "declined": "Refusée",
+      "expired": "Expirée"
+    },
+    "missing": "Cette proposition n'est plus disponible. {name} l'a peut-être remplacée par une nouvelle version.",
+    "event": {
+      "title": "Votre événement",
+      "space": "Espace",
+      "dates": "Dates",
+      "guests": "Invités prévus",
+      "guestsCount": "{n} invités"
+    },
+    "lines": {
+      "title": "Ce qui est inclus",
+      "description": "Description",
+      "quantity": "Quantité",
+      "unitPrice": "Prix unitaire",
+      "total": "Total",
+      "times": "{quantity} × {price}"
+    },
+    "totals": {
+      "subtotal": "Sous-total",
+      "discount": "Remise",
+      "tax": "Taxes ({rate} %)",
+      "total": "Total"
+    },
+    "schedule": {
+      "title": "Échéancier",
+      "hint": "Comment le total est réglé si vous acceptez.",
+      "due": "Échéance le {date}",
+      "noDate": "Pas d'échéance"
+    },
+    "terms": {
+      "title": "Conditions générales",
+      "none": "Cette proposition n'a pas de conditions séparées."
+    },
+    "pdf": {
+      "open": "Ouvrir le PDF",
+      "openSigned": "Ouvrir la copie signée",
+      "loading": "Ouverture du document…",
+      "elsewhere": "Si le document ne s'affiche pas ici, cherchez-le dans vos téléchargements."
+    },
+    "accept": {
+      "action": "Accepter et signer",
+      "title": "Accepter et signer",
+      "lead": "En signant, vous acceptez cette proposition et ses conditions. {name} conserve une trace de votre nom, de la date et de l'heure, et du document qui vous a été présenté.",
+      "name": "Votre nom complet",
+      "agree": "J'ai lu et j'accepte cette proposition et ses conditions",
+      "fingerprint": "Empreinte du document (SHA-256) : {hash}",
+      "noDocument": "Le document n'est pas encore prêt. Réessayez dans un instant.",
+      "done": "Proposition acceptée et signée.",
+      "nowClient": "Vous êtes maintenant client de {name}. Votre événement est dans votre portail.",
+      "goHome": "Aller à votre portail"
+    },
+    "decline": {
+      "action": "Refuser",
+      "title": "Refuser cette proposition",
+      "lead": "{name} sera informé de votre refus. Vous pouvez lui en indiquer la raison si vous le souhaitez.",
+      "reason": "Motif (facultatif)",
+      "confirm": "Refuser la proposition",
+      "done": "Proposition refusée."
+    },
+    "status": {
+      "acceptedPortal": "Acceptée et signée par {signer} le {date}.",
+      "acceptedStaff": "Acceptée par {signer} le {date}, enregistrée par {name}.",
+      "declined": "Vous avez refusé cette proposition.",
+      "declineReason": "Votre motif : {reason}",
+      "expired": "Cette proposition a expiré le {date}. Demandez-en une nouvelle à {name}.",
+      "answerHint": "Lisez la proposition et ses conditions, puis acceptez-la et signez-la, ou refusez-la."
+    },
+    "refused": {
+      "proposal_changed": "Cette proposition a changé depuis que vous l'avez ouverte. Elle a été rechargée : relisez-la avant de signer.",
+      "proposal_expired": "Cette proposition a expiré et ne peut plus être acceptée. Demandez-en une nouvelle au prestataire.",
+      "proposal_closed": "Cette proposition n'est plus ouverte : elle a été retirée, acceptée ou refusée entre-temps.",
+      "date_taken": "La date n'est plus disponible ; le prestataire a été prévenu. Rien n'a été signé."
     }
   }
 }

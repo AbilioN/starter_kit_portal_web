@@ -2,6 +2,7 @@
 import BusinessAvatar from '~/components/BusinessAvatar.vue';
 import { ApiError } from '~/infrastructure/http/request';
 import type { DirectoryBusiness } from '~/types/platform';
+import { opensPortal } from '~/utils/business';
 
 /**
  * A business's page in the directory, with "Send a message" (docs/29 §6
@@ -163,7 +164,11 @@ const send = async () => {
               {{ t('directory.inquiry.sent', { name: business.name }) }}
               <div class="mt-1"><NuxtLink to="/businesses">{{ t('nav.myBusinesses') }}</NuxtLink></div>
             </v-alert>
-            <v-alert v-else-if="link?.level === 'interested'" type="info" variant="tonal" density="compact" class="mb-4">{{ t('directory.inquiry.alreadySent') }}</v-alert>
+            <v-alert v-else-if="link?.level === 'interested'" type="info" variant="tonal" density="compact" class="mb-4">
+              {{ t('directory.inquiry.alreadySent') }}
+              <!-- Prospect mode (root docs/32 §5.1): what the business sent is inside. -->
+              <div v-if="opensPortal(link)" class="mt-1"><NuxtLink :to="`/b/${encodeURIComponent(business.tenant)}`" data-testid="directory-open-prospect">{{ t('directory.inquiry.openProspect', { name: business.name }) }}</NuxtLink></div>
+            </v-alert>
             <v-alert v-if="sendError" type="error" variant="tonal" density="compact" class="mb-4" data-testid="inquiry-error">{{ sendError }}</v-alert>
             <v-form @submit.prevent="send">
               <v-textarea

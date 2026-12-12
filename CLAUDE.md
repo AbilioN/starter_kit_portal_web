@@ -1,8 +1,9 @@
 # CLAUDE.md: starter_kit_portal_web
 
 The customer web portal: where a person signs in, finds a business in the
-directory, writes to it, accepts an invitation and, once they are a client,
-manages their events (plan, guests, seating, menu, payments). The Flutter app is the other
+directory, writes to it, accepts an invitation, reads and signs the
+business's proposals and, once they are a client, manages their events
+(plan, guests, seating, menu, payments). The Flutter app is the other
 client of the same APIs. The contract is root `docs/29-customer-portal-and-platform.md`
 (§2–§7); the plan format is root `docs/28` (§4, §15).
 
@@ -88,12 +89,15 @@ the server's message, which the CRM writes in the person's language).
 ### PortalClient: one business
 
 - `POST /v1/businesses/{tenant}/portal-token` (on the platform) mints a
-  15-minute token for one business. Anyone not at level `client` gets 403
-  `not_a_client`.
+  15-minute token for one business: at level `client`, and at `interested`
+  too since root docs/32 (a prospect). Anyone else gets 403 `not_a_client`.
 - Tokens are **cached per business** until 30 s before expiry, with one
   mint in flight per business.
-- **A CRM 401 re-mints once and repeats the call once.** A 403 is final:
-  the business screen shows "access ended".
+- **A CRM 401 re-mints once and repeats the call once.** A 403 is final.
+  `not_a_client` means "access ended" for a client and "available once you
+  are a client" for a prospect (`useBusiness().refusedAsNotClient()`).
+- `blob(tenant, path)` fetches a file (a proposal's PDF) with the token, as
+  bytes. **Never link a portal API URL**: it needs the token.
 - Calls go to `${api_base_url}/...`. **`api_base_url` has no `?tenant=`.**
   Locally (`runtimeConfig.public.localTenantQuery`, on outside production)
   the client appends `?tenant=<subdomain>`, because localhost has no tenant
@@ -167,12 +171,41 @@ A sold seat arrives as `{ taken: true }` and never names anyone.
   `outcome: declined`, not an error. 409 `charge_closed` reloads the list;
   `released` and 403 `module_off` reload the event.
 
+## Prospects, proposals and the signature (root docs/32)
+
+- **Prospect mode.** A business opens when the link is `client`, or
+  `interested` with a `portal` from the platform (`utils/business.ts`,
+  `opensPortal()`). `useBusiness().relationship` starts from the link's
+  level and is replaced by `GET /me`'s `relationship` (the CRM decides;
+  the platform's link follows by webhook seconds later). A prospect's home
+  draws only what `GET /home` lists (only Proposals, or nothing); every
+  other screen meets 403 `not_a_client` and shows `NotYetClient.vue`.
+- **Proposals** (`pages/b/[tenant]/proposals/`, `useProposal()`): the list
+  with state chips (Waiting for you, Accepted, Declined, Expired; drafts and
+  withdrawn ones never show) and the detail (lines, totals, the event, the
+  payment schedule, the terms). The route
+  `/b/<tenant>/proposals/<id>` is the link in the CRM's e-mail: keep it.
+- **The PDF opens from memory** (`usePdfWindow()`): the tab is opened at the
+  click, the bytes come through `PortalClient.blob()`, then the tab goes to
+  an object URL. A browser that downloads PDFs leaves the tab saying where
+  to look.
+- **Accept and sign** (`AcceptProposalDialog.vue`): the full name
+  (prefilled with the account's), "I have read and accept this proposal and
+  its terms", and the **SHA-256 taken when the dialog opened**, never a
+  fresher one. `proposal_changed`, `proposal_expired`, `proposal_closed` and
+  `date_taken` reload the proposal while the buttons stay busy, close the
+  dialog and say why on the page; a 404 (withdrawn) shows "no longer
+  available". When the answer's `relationship` is `client` and was not
+  before, `useBusiness().becameClient()` reloads `/me` and polls the
+  platform's businesses list until the link reads `client`.
+- Decline takes an optional reason (500 characters).
+
 ## Commands
 
 ```bash
 npm run dev          # :3005
 npm run typecheck    # nuxi typecheck (vue-tsc); covers tests/ too
-npm run test:unit    # Vitest: token logic, seat labels, menu, payments, tabs, dates (tests/unit)
+npm run test:unit    # Vitest: token logic, seat labels, menu, payments, proposals, tabs, dates (tests/unit)
 npm run test:e2e     # Playwright in Docker against the real stack
 ```
 

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { unique } from './support/env';
-import { codeFor } from './support/mailpit';
+import { codeFor, mailbox } from './support/mailpit';
 import { registerVerified } from './support/platform';
 import { signIn } from './support/session';
 
@@ -42,11 +42,11 @@ test('a person signs in, changes name and language, and resets a forgotten passw
   await page.getByTestId('account-menu').click();
   await page.getByTestId('sign-out').click();
   await page.goto('/auth/forgot');
-  const since = new Date(Date.now() - 1000);
+  const before = await mailbox(person.email);
   await page.getByTestId('forgot-email').locator('input').fill(person.email);
   await page.getByTestId('forgot-submit').click();
   await expect(page).toHaveURL(/\/auth\/reset/);
-  await page.getByTestId('reset-code').locator('input').fill(await codeFor(person.email, since));
+  await page.getByTestId('reset-code').locator('input').fill(await codeFor(person.email, before));
   await page.getByTestId('reset-password').locator('input').fill('a brand new password');
   await page.getByTestId('reset-submit').click();
   await expect(page).toHaveURL(/\/auth\/sign-in/);

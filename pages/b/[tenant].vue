@@ -1,9 +1,11 @@
 <script setup lang="ts">
 /**
  * Inside a business (docs/29 §6 screen 4). This parent route checks that
- * the person is the business's client — a portal token is only minted for
- * a `client` — and dresses the portal in the business's colour while the
- * person is here. The pages under it render once access is settled.
+ * the business opens for the person — a portal token is minted for a
+ * `client`, and since root docs/32 §5.1 for a prospect (`interested` with a
+ * `portal`), who reaches the home and the proposals — and dresses the
+ * portal in the business's colour while the person is here. The pages
+ * under it render once access is settled.
  */
 definePageMeta({ middleware: 'auth' });
 

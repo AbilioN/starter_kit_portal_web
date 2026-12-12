@@ -51,46 +51,57 @@ const asRecord = (value: unknown): Record<string, unknown> | null =>
 export async function sendJson<T>(fetchFn: FetchFn, options: SendOptions): Promise<T> {
   const headers: Record<string, string> = { Accept: 'application/json', ...options.headers };
   if (options.body !== undefined) headers['Content-Type'] = 'application/json';
+  const response = await send(fetchFn, options, headers, options.body !== undefined ? JSON.stringify(options.body) : undefined);
+
+  const text = response.status === 204 ? '' : await response.text();
+  const body = parseJson(text);
+  if (!response.ok) throw refusal(response.status, body);
+  return body as T;
+}
+
+/**
+ * Sends a GET for a file (a proposal's PDF, root docs/32 §5.2) and returns
+ * its bytes. A refusal is read as JSON, like any other, so it carries the
+ * same `code`.
+ */
+export async function sendForBlob(fetchFn: FetchFn, options: Omit<SendOptions, 'method' | 'body'> & { accept?: string }): Promise<Blob> {
+  const headers: Record<string, string> = { Accept: `${options.accept ?? 'application/octet-stream'}, application/json`, ...options.headers };
+  const response = await send(fetchFn, { ...options, method: 'GET' }, headers, undefined);
+  if (!response.ok) throw refusal(response.status, parseJson(await response.text()));
+  return response.blob();
+}
+
+async function send(fetchFn: FetchFn, options: SendOptions, headers: Record<string, string>, body: string | undefined): Promise<Response> {
   if (options.token) headers.Authorization = `Bearer ${options.token}`;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), options.timeoutMs ?? DEFAULT_TIMEOUT_MS);
-
-  let response: Response;
   try {
-    response = await fetchFn(options.url, {
-      method: options.method,
-      headers,
-      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
-      signal: controller.signal,
-    });
+    return await fetchFn(options.url, { method: options.method, headers, body, signal: controller.signal });
   } catch (e) {
     const timedOut = e instanceof Error && e.name === 'AbortError';
     throw new ApiError(timedOut ? 'Request timed out.' : 'Network error.', 0, timedOut ? 'timeout' : 'network');
   } finally {
     clearTimeout(timer);
   }
-
-  const text = response.status === 204 ? '' : await response.text();
-  let body: unknown;
-  if (text !== '') {
-    try {
-      body = JSON.parse(text);
-    } catch {
-      body = undefined;
-    }
-  }
-
-  if (!response.ok) {
-    const record = asRecord(body) ?? {};
-    const code = typeof record.code === 'string' ? record.code : typeof record.error === 'string' ? record.error : null;
-    const message = typeof record.message === 'string' && record.message !== '' ? record.message : `HTTP ${response.status}`;
-    const errors = (asRecord(record.errors) ?? {}) as Record<string, string[]>;
-    throw new ApiError(message, response.status, code, errors, record.data ?? null);
-  }
-
-  return body as T;
 }
+
+const parseJson = (text: string): unknown => {
+  if (text === '') return undefined;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+};
+
+const refusal = (status: number, body: unknown): ApiError => {
+  const record = asRecord(body) ?? {};
+  const code = typeof record.code === 'string' ? record.code : typeof record.error === 'string' ? record.error : null;
+  const message = typeof record.message === 'string' && record.message !== '' ? record.message : `HTTP ${status}`;
+  const errors = (asRecord(record.errors) ?? {}) as Record<string, string[]>;
+  return new ApiError(message, status, code, errors, record.data ?? null);
+};
 
 /**
  * The CRM wraps answers as `{ success, data }` (root CLAUDE.md); the

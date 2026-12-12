@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import BusinessAvatar from '~/components/BusinessAvatar.vue';
-import type { LinkLevel } from '~/types/platform';
+import type { LinkLevel, MyBusiness } from '~/types/platform';
+import { opensPortal } from '~/utils/business';
 
 /**
- * My businesses (docs/29 §6 screen 3): each link with its level. An
- * `interested` link is a request sent and waiting; a `client` one opens the
- * business; an `ended` one is history.
+ * My businesses (docs/29 §6 screen 3): each link with its level. A
+ * `client` link opens the business; an `interested` one is a request sent,
+ * and opens too when the platform gives it a `portal` (prospect mode, root
+ * docs/32 §5.1: the business's proposals); an `ended` one is history.
  */
 definePageMeta({ middleware: 'auth' });
 
@@ -25,6 +27,10 @@ const levelChip: Record<LinkLevel, { color: string; icon: string; label: string 
   interested: { color: 'info', icon: 'mdi-send-check-outline', label: 'businesses.level.interested' },
   ended: { color: 'grey', icon: 'mdi-pause-circle-outline', label: 'businesses.level.ended' },
 };
+
+/** What the card says under the name: a prospect is told what they will find inside. */
+const explainKey = (item: MyBusiness): string =>
+  item.level === 'interested' && opensPortal(item) ? 'businesses.explain.prospect' : `businesses.explain.${item.level}`;
 
 /* ── an invitation code ───────────────────────────────────────────────── */
 
@@ -78,9 +84,9 @@ const openInvite = async () => {
             </template>
           </v-card-item>
           <v-card-text class="pt-0 text-body-2 text-medium-emphasis">
-            {{ t(`businesses.explain.${item.level}`, { name: item.business.name }) }}
+            {{ t(explainKey(item), { name: item.business.name }) }}
           </v-card-text>
-          <v-card-actions v-if="item.level === 'client'">
+          <v-card-actions v-if="opensPortal(item)">
             <v-spacer />
             <v-btn color="primary" variant="flat" append-icon="mdi-arrow-right" :to="`/b/${encodeURIComponent(item.tenant)}`" :data-testid="`business-open-${item.tenant}`">
               {{ t('businesses.open') }}

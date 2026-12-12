@@ -104,6 +104,36 @@ describe('PortalClient', () => {
     expect(calls[0]!.url).toBe('http://localhost:8006/api/tenant/theme?tenant=tenant-a');
     expect(calls[0]!.headers.Authorization).toBeUndefined();
   });
+
+  it('fetches a file as bytes with the portal token, and re-mints once on a 401 (root docs/32 §5.2)', async () => {
+    const mint = vi.fn(async (tenant: string): Promise<PortalToken> => ({
+      token: `portal-${tenant}-${mint.mock.calls.length}`, expires_in: 900, api_base_url: 'http://localhost:8006/api/portal/v1', tenant,
+    }));
+    const seen: { url: string; headers: Record<string, string> }[] = [];
+    const fetchFn = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const headers = { ...(init?.headers as Record<string, string>) };
+      seen.push({ url: String(input), headers });
+      if (headers.Authorization === 'Bearer portal-tenant-b-1') {
+        return new Response(JSON.stringify({ message: 'expired', code: 'token_expired' }), { status: 401 });
+      }
+      return new Response(new Uint8Array([0x25, 0x50, 0x44, 0x46]), { status: 200, headers: { 'Content-Type': 'application/pdf' } });
+    }) as typeof fetch;
+    const client = new PortalClient({ mint, fetch: fetchFn, now: () => NOW, localTenantQuery: true, locale: () => 'pt' });
+
+    const blob = await client.blob('tenant-b', '/proposals/p1/pdf');
+    expect(new TextDecoder().decode(await blob.arrayBuffer())).toBe('%PDF');
+    expect(blob.type).toBe('application/pdf');
+    expect(mint).toHaveBeenCalledTimes(2);
+    expect(seen.map(s => s.headers.Authorization)).toEqual(['Bearer portal-tenant-b-1', 'Bearer portal-tenant-b-2']);
+    expect(seen[1]!.url).toBe('http://localhost:8006/api/portal/v1/proposals/p1/pdf?tenant=tenant-b');
+    expect(seen[1]!.headers.Accept).toContain('application/pdf');
+    expect(seen[1]!.headers['Accept-Language']).toBe('pt');
+  });
+
+  it('reads a refused file as a refusal with its code', async () => {
+    const { client } = build(() => ({ status: 403, body: { message: 'Not a client', code: 'not_a_client' } }));
+    await expect(client.blob('tenant-a', '/proposals/p1/signed-pdf')).rejects.toMatchObject({ status: 403, code: 'not_a_client' });
+  });
 });
 
 describe('withTenantQuery', () => {

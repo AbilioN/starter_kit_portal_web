@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { Crm } from './support/crm';
 import { TENANT, unique } from './support/env';
-import { codeFor, invitationFor } from './support/mailpit';
+import { codeFor, invitationFor, mailbox } from './support/mailpit';
 import { registerVerified } from './support/platform';
 import { signIn } from './support/session';
 
@@ -21,11 +21,11 @@ test.beforeAll(async () => {
   crm = await Crm.owner();
   await crm.publish({ name: businessName, kind: 'weddings' });
 
-  const since = new Date(Date.now() - 1000);
+  const before = await mailbox(invitee);
   const contact = (await crm.call('POST', '/contacts', { name: `Invitee ${run}`, email: invitee })).data;
   const deal = (await crm.call('POST', '/deals', { contact_id: contact.id, title: `Wedding ${run}` })).data;
   await crm.moveDeal(deal.id, (await crm.grantingStage()).id);
-  token = await invitationFor(invitee, since);
+  token = await invitationFor(invitee, before);
 });
 
 test('an invited contact creates an account from the link and lands in the portal', async ({ page }) => {
@@ -33,12 +33,12 @@ test('an invited contact creates an account from the link and lands in the porta
   await expect(page.getByTestId('invite-card')).toContainText(businessName);
   await page.getByTestId('invite-register').click();
 
-  const since = new Date(Date.now() - 1000);
+  const before = await mailbox(invitee);
   await page.getByTestId('register-name').locator('input').fill(`Invitee ${run}`);
   await page.getByTestId('register-email').locator('input').fill(invitee);
   await page.getByTestId('register-password').locator('input').fill('correct horse battery');
   await page.getByTestId('register-submit').click();
-  await page.getByTestId('verify-code').locator('input').fill(await codeFor(invitee, since));
+  await page.getByTestId('verify-code').locator('input').fill(await codeFor(invitee, before));
   await page.getByTestId('verify-submit').click();
 
   // Back on the invitation, signed in: one button.

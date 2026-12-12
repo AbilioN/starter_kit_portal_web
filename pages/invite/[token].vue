@@ -2,6 +2,7 @@
 import BusinessAvatar from '~/components/BusinessAvatar.vue';
 import { ApiError } from '~/infrastructure/http/request';
 import type { Invitation } from '~/types/platform';
+import { opensPortal } from '~/utils/business';
 
 /**
  * Accepting an invitation (docs/29 §6 screen 5): the business that invited
@@ -9,8 +10,11 @@ import type { Invitation } from '~/types/platform';
  * signs in or creates an account first and comes back here.
  *
  * Accepting links the account to the business's contact; the CRM says
- * whether that already makes the person a client (then the business opens)
- * or not yet (the link waits at `interested`).
+ * whether that already makes the person a client or not yet (the link
+ * waits at `interested`). Either way the business opens when the platform
+ * gives the link a `portal`: since root docs/32 §5.1 a prospect sees the
+ * proposals waiting there (an invitation is how a proposal reaches someone
+ * without an account).
  */
 const { t } = useI18n();
 const route = useRoute();
@@ -61,8 +65,8 @@ const accept = async () => {
   acceptError.value = null;
   try {
     const link = await $services.businesses.accept(token.value);
-    await mine.load(true);
-    if (link.level === 'client') {
+    const entry = (await mine.load(true)).find(b => b.tenant === link.tenant);
+    if (link.level === 'client' || (entry && opensPortal(entry))) {
       toast.success(t('invite.acceptedClient', { name: invitation.value?.business.name ?? '' }));
       await navigateTo(`/b/${encodeURIComponent(link.tenant)}`);
     } else {
