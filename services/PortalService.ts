@@ -3,6 +3,7 @@ import type { PortalClient } from '~/infrastructure/http/PortalClient';
 import { PortalRepository } from '~/infrastructure/repositories/PortalRepository';
 import { normaliseDocument } from '~/utils/plans/geometry';
 import type { PlanConflict, PlanDocument, PlanElementType } from '~/types/plans';
+import type { MenuDef, MenuSaveBody, MenuView } from '~/types/menu';
 import type {
   GuestDraft, HomeSection, PortalEventDetail, PortalEventRow, PortalGuest, PortalMe, UnseatedGuest,
 } from '~/types/portal';
@@ -30,6 +31,8 @@ export const normaliseEvent = (raw: PortalEventDetail): PortalEventDetail => {
   return {
     ...raw,
     resource: raw.resource ?? { name: null },
+    // Absent on a server older than docs/30: the tabs then come from `can`.
+    modules: Array.isArray(raw.modules) ? raw.modules.filter(m => m && typeof m.type === 'string') : undefined,
     can: {
       guests: !!raw.can?.guests,
       seat: !!raw.can?.seat,
@@ -59,6 +62,62 @@ export const normaliseEvent = (raw: PortalEventDetail): PortalEventDetail => {
     })),
   };
 };
+
+const list = <T>(value: unknown): T[] => (Array.isArray(value) ? value as T[] : []);
+const text = (value: unknown): string | null => (value === null || value === undefined || value === '' ? null : String(value));
+
+/** The menu view with every part filled in (root docs/30 §4.8), so the tabs may rely on them. */
+export const normaliseMenu = (raw: MenuView): MenuView => ({
+  state: raw.state === 'submitted' || raw.state === 'approved' ? raw.state : 'draft',
+  version: Number(raw.version ?? 0),
+  editable: raw.editable === true,
+  closes_at: text(raw.closes_at),
+  locked: raw.locked === true,
+  submitted_at: text(raw.submitted_at),
+  approved_at: text(raw.approved_at),
+  currency: text(raw.currency),
+  menus: list<MenuDef>(raw.menus).map(menu => ({
+    ...menu,
+    description: text(menu.description),
+    photo_url: text(menu.photo_url),
+    price_per_person: text(menu.price_per_person),
+    for_children: menu.for_children === true,
+    is_active: menu.is_active !== false,
+    groups: list<MenuDef['groups'][number]>(menu.groups).map(group => ({
+      ...group,
+      min_choices: Number(group.min_choices ?? 0),
+      max_choices: Math.max(1, Number(group.max_choices ?? 1)),
+      per_guest: group.per_guest === true,
+      is_active: group.is_active !== false,
+      options: list<MenuDef['groups'][number]['options'][number]>(group.options).map(option => ({
+        ...option,
+        description: text(option.description),
+        tags: list<string>(option.tags),
+        allergens: list<string>(option.allergens),
+        extra_price: text(option.extra_price),
+        is_active: option.is_active !== false,
+      })),
+    })),
+  })),
+  selection: {
+    menu_id: text(raw.selection?.menu_id),
+    child_menu_id: text(raw.selection?.child_menu_id),
+    // PHP answers an empty map as [].
+    options: raw.selection?.options && !Array.isArray(raw.selection.options) ? raw.selection.options : {},
+  },
+  guests: list<MenuView['guests'][number]>(raw.guests).map(guest => ({
+    ...guest,
+    child: guest.child === true,
+    menu_id: text(guest.menu_id),
+    dishes: guest.dishes && !Array.isArray(guest.dishes) ? guest.dishes : {},
+  })),
+  summary: {
+    adults: Number(raw.summary?.adults ?? 0),
+    children: Number(raw.summary?.children ?? 0),
+    plates: list<MenuView['summary']['plates'][number]>(raw.summary?.plates),
+    estimated_total: text(raw.summary?.estimated_total),
+  },
+});
 
 /** A write that answers with the whole event (as the panel's do) is used as is; anything else is refetched. */
 const asEvent = (answer: unknown): PortalEventDetail | null => {
@@ -124,6 +183,24 @@ export class PortalService {
   /** Seats a guest, or (null) empties the seat. The fresh event when the server sends it. */
   async seat(tenant: string, eventId: string, seatId: string, guestId: string | null): Promise<PortalEventDetail | null> {
     return asEvent(await this.repository.seat(tenant, eventId, seatId, guestId));
+  }
+
+  /* ── the menu (root docs/30 §4.6). Refusals are ApiErrors; useEventMenu reads their codes. ── */
+
+  async menu(tenant: string, eventId: string): Promise<MenuView> {
+    return normaliseMenu(await this.repository.menu(tenant, eventId));
+  }
+
+  async saveMenu(tenant: string, eventId: string, body: MenuSaveBody): Promise<MenuView> {
+    return normaliseMenu(await this.repository.saveMenu(tenant, eventId, body));
+  }
+
+  async submitMenu(tenant: string, eventId: string, baseVersion: number): Promise<MenuView> {
+    return normaliseMenu(await this.repository.submitMenu(tenant, eventId, baseVersion));
+  }
+
+  async setGuestDish(tenant: string, eventId: string, guestId: string, groupId: string, optionId: string | null): Promise<MenuView> {
+    return normaliseMenu(await this.repository.setGuestDishes(tenant, eventId, guestId, { [groupId]: optionId }));
   }
 
   /** The furniture palette. Everything it lists is furniture; anything else is left out. */

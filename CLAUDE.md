@@ -2,7 +2,7 @@
 
 The customer web portal: where a person signs in, finds a business in the
 directory, writes to it, accepts an invitation and, once they are a client,
-manages their events (plan, guests, seating). The Flutter app is the other
+manages their events (plan, guests, seating, menu). The Flutter app is the other
 client of the same APIs. The contract is root `docs/29-customer-portal-and-platform.md`
 (§2–§7); the plan format is root `docs/28` (§4, §15).
 
@@ -126,12 +126,31 @@ refusals, as values from `PortalService.savePlan`:
 
 A sold seat arrives as `{ taken: true }` and never names anyone.
 
+## Modules and the menu (root docs/30)
+
+- **The event screen's tabs are the event's `modules`** (`utils/modules.ts`,
+  `eventTabs()`): one per known type, in the server's order, unknown types
+  skipped. Without `modules` (a server older than docs/30) the three tabs
+  come from `can`. A tab is editable only when the module AND `can` say so.
+- **One menu store per event screen** (`composables/useEventMenu.ts`), shared
+  by the Menu tab and the Guests tab (each guest's dish), so both read the
+  same `version`. It is loaded with the event when the menu module is on,
+  and reloaded when the guest list changes (who is counted, children, diets).
+- Refusals: 409 `version_conflict` reloads and says so; `menu_locked`
+  reloads read-only; `released` and 403 `module_off` reload the event (and
+  its tabs); 422 `menu_incomplete` shows one line per course, named by the
+  business's name for it. An incomplete send is caught before the round
+  trip with the same lines (`incompleteLines()`).
+- The server decides every dish and total (`docs/30` §4.5); `utils/menu.ts`
+  only decides what to draw. Tags and the 14 EU allergens are fixed keys,
+  translated under `menu.tags` / `menu.allergens`; unknown keys are not shown.
+
 ## Commands
 
 ```bash
 npm run dev          # :3002
 npm run typecheck    # nuxi typecheck (vue-tsc); covers tests/ too
-npm run test:unit    # Vitest: token logic, seat labels (tests/unit)
+npm run test:unit    # Vitest: token logic, seat labels, menu display, tabs (tests/unit)
 npm run test:e2e     # Playwright in Docker against the real stack
 ```
 

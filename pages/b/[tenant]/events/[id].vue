@@ -1,36 +1,69 @@
 <script setup lang="ts">
 import EventGuestsTab from '~/components/event/EventGuestsTab.vue';
+import EventMenuTab from '~/components/event/EventMenuTab.vue';
 import EventPlanTab from '~/components/event/EventPlanTab.vue';
 import EventSeatingTab from '~/components/event/EventSeatingTab.vue';
 import { formatDateTime, formatEventDates } from '~/utils/format';
+import { eventTabs, tabSpec, type EventTab } from '~/utils/modules';
 
 /**
- * One event (docs/29 §6 screen 4), in three tabs: Plan, Guests, Seating.
- * The tab is kept in the URL, so a reload or a shared link lands on it.
- * Visited tabs stay mounted underneath the others, which keeps unsaved
- * furniture while the person checks the guest list.
+ * One event (docs/29 §6 screen 4). Its tabs are the modules the business
+ * switched on (root docs/30 §3.3, §6), in the server's order: Plan, Guests,
+ * Seating, Menu. A server older than docs/30 sends no `modules`, and the
+ * three tabs come from `can`. The tab is kept in the URL, so a reload or a
+ * shared link lands on it. Visited tabs stay mounted underneath the others,
+ * which keeps unsaved furniture while the person checks the guest list.
  */
 const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const store = usePortalEvent();
+const business = useBusiness();
+const menu = useEventMenu({ onEventChanged: () => { void store.reload(); } });
 
 const tenant = computed(() => String(route.params.tenant));
 const id = computed(() => String(route.params.id));
 
-const TABS = ['plan', 'guests', 'seating'] as const;
-type Tab = typeof TABS[number];
-const tab = computed<Tab>({
-  get: () => ((TABS as readonly string[]).includes(String(route.query.tab)) ? route.query.tab as Tab : 'plan'),
-  set: (value) => { void router.replace({ query: { ...route.query, tab: value } }); },
-});
-
-watch([tenant, id], ([business, event]) => store.load(business, event), { immediate: true });
+watch([tenant, id], ([name, event]) => store.load(name, event), { immediate: true });
 
 const detail = computed(() => store.detail.value);
+const tabs = computed(() => (detail.value ? eventTabs(detail.value) : []));
+const has = (type: EventTab) => !!tabSpec(tabs.value, type);
+const editable = (type: EventTab) => tabSpec(tabs.value, type)?.editable ?? false;
+
+const TAB_ICON: Record<EventTab, string> = {
+  plan: 'mdi-floor-plan',
+  guests: 'mdi-account-group-outline',
+  seating: 'mdi-seat-outline',
+  menu: 'mdi-silverware-fork-knife',
+};
+
+/** The tab in the URL when the event has it, else the first one. */
+const tab = computed<EventTab | undefined>({
+  get: () => tabs.value.find(spec => spec.type === route.query.tab)?.type ?? tabs.value[0]?.type,
+  set: (value) => { if (value) void router.replace({ query: { ...route.query, tab: value } }); },
+});
+
+/*
+ * The menu is loaded with the event when the menu module is on: the Guests
+ * tab shows each guest's dish from it. It follows the guest list, since who
+ * is invited and their tags change the dishes and the totals.
+ */
+const hasMenu = computed(() => has('menu'));
+const guestsKey = computed(() => (detail.value?.guests ?? []).map(g => `${g.id}:${g.rsvp}:${[...g.tags].sort().join(',')}`).join('|'));
+
+watch([hasMenu, () => detail.value?.id], ([on, eventId]) => {
+  if (on && eventId && (menu.eventId.value !== eventId || !menu.view.value)) void menu.load(tenant.value, eventId);
+}, { immediate: true });
+
+watch(guestsKey, (now, before) => {
+  if (hasMenu.value && menu.view.value && before !== undefined && now !== before) void menu.reload();
+});
+
+const brandName = computed(() => business.brand.value?.name || tenant.value);
 const title = computed(() => detail.value?.title || detail.value?.resource?.name || t('event.untitled'));
 const dates = computed(() => (detail.value ? formatEventDates(detail.value.starts_at, detail.value.ends_at, locale.value) : ''));
-const closed = computed(() => !!detail.value && !detail.value.can.guests && !detail.value.can.seat);
+const closed = computed(() => detail.value?.state === 'released' || (!!detail.value && !detail.value.can.guests && !detail.value.can.seat && !tabs.value.some(spec => spec.editable)));
 </script>
 
 <template>
@@ -67,21 +100,25 @@ const closed = computed(() => !!detail.value && !detail.value.can.guests && !det
 
       <v-alert v-if="closed" type="info" variant="tonal" density="compact" class="mb-3" data-testid="event-closed">{{ t('event.closed') }}</v-alert>
 
-      <v-tabs v-model="tab" color="primary" grow class="mb-3 event-tabs">
-        <v-tab value="plan" prepend-icon="mdi-floor-plan" data-testid="tab-plan">{{ t('event.tabs.plan') }}</v-tab>
-        <v-tab value="guests" prepend-icon="mdi-account-group-outline" data-testid="tab-guests">{{ t('event.tabs.guests') }}</v-tab>
-        <v-tab value="seating" prepend-icon="mdi-seat-outline" data-testid="tab-seating">{{ t('event.tabs.seating') }}</v-tab>
+      <v-tabs v-if="tabs.length" v-model="tab" color="primary" grow class="mb-3 event-tabs">
+        <v-tab v-for="spec in tabs" :key="spec.type" :value="spec.type" :prepend-icon="TAB_ICON[spec.type]" :data-testid="`tab-${spec.type}`">
+          {{ t(`event.tabs.${spec.type}`) }}
+        </v-tab>
       </v-tabs>
+      <p v-else class="text-body-2 text-medium-emphasis" data-testid="event-no-tabs">{{ t('event.noModules') }}</p>
 
       <v-window v-model="tab" :touch="false">
-        <v-window-item value="plan">
-          <EventPlanTab :store="store" />
+        <v-window-item v-if="has('plan')" value="plan">
+          <EventPlanTab :store="store" :editable="editable('plan')" />
         </v-window-item>
-        <v-window-item value="guests">
-          <EventGuestsTab :store="store" />
+        <v-window-item v-if="has('guests')" value="guests">
+          <EventGuestsTab :store="store" :editable="editable('guests')" :menu="hasMenu ? menu : null" :seats="has('seating') || !detail.modules" />
         </v-window-item>
-        <v-window-item value="seating">
-          <EventSeatingTab :store="store" />
+        <v-window-item v-if="has('seating')" value="seating">
+          <EventSeatingTab :store="store" :editable="editable('seating')" />
+        </v-window-item>
+        <v-window-item v-if="hasMenu" value="menu">
+          <EventMenuTab :menu="menu" :event="store" :business="brandName" />
         </v-window-item>
       </v-window>
     </template>

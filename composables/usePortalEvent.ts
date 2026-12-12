@@ -58,6 +58,8 @@ export const usePortalEvent = () => {
     } catch (e) {
       error.value = describe(e);
       code.value = e instanceof ApiError ? e.code : null;
+      // The business switched this part off meanwhile (docs/30 §3.3): fetch the event, and with it the tabs.
+      if (code.value === 'module_off') void reload();
       return null;
     } finally {
       saving.value = false;

@@ -1,4 +1,5 @@
 import type { PortalClient } from '~/infrastructure/http/PortalClient';
+import type { MenuSaveBody, MenuView } from '~/types/menu';
 import type { PlanDocument, PlanElementType } from '~/types/plans';
 import type { GuestDraft, HomeSection, PortalEventDetail, PortalEventRow, PortalGuest, PortalMe } from '~/types/portal';
 
@@ -57,5 +58,24 @@ export class PortalRepository {
 
   savePlan(tenant: string, eventId: string, body: PlanSaveBody) {
     return this.http.put<unknown>(tenant, `/events/${seg(eventId)}/plan`, body);
+  }
+
+  /* The event's menu (root docs/30 §4.6). Every answer is the menu view. */
+
+  menu(tenant: string, eventId: string) {
+    return this.http.get<MenuView>(tenant, `/events/${seg(eventId)}/menu`);
+  }
+
+  saveMenu(tenant: string, eventId: string, body: MenuSaveBody) {
+    return this.http.put<MenuView>(tenant, `/events/${seg(eventId)}/menu`, body);
+  }
+
+  submitMenu(tenant: string, eventId: string, baseVersion: number) {
+    return this.http.post<MenuView>(tenant, `/events/${seg(eventId)}/menu/submit`, { base_version: baseVersion });
+  }
+
+  /** `{ <group_id>: <option_id> | null }`: null goes back to the suggestion. */
+  setGuestDishes(tenant: string, eventId: string, guestId: string, dishes: Record<string, string | null>) {
+    return this.http.put<MenuView>(tenant, `/events/${seg(eventId)}/guests/${seg(guestId)}/dishes`, dishes);
   }
 }

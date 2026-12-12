@@ -38,6 +38,28 @@ export const formatEventDates = (startsAt: string, endsAt: string, locale: strin
   return first === last ? formatDay(first, locale) : `${formatDay(first, locale)} – ${formatDay(last, locale)}`;
 };
 
+/**
+ * A deadline (the menu's `closes_at`, root docs/30) as the venue reads it:
+ * the wall-clock date and time written in the ISO string, whatever the
+ * reader's zone, like the event days. A deadline at exactly 00:00 is the
+ * end of the day before ("until 13 May"); any other is a date and a time.
+ * The year is shown only when it is not the current one. Same rule as the
+ * Flutter app.
+ */
+export const formatDeadline = (iso: string | null | undefined, locale: string, now: Date = new Date()): string => {
+  if (!iso) return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?/.exec(iso);
+  if (!m) return formatDateTime(iso, locale);
+  const [y, mo, d, h, mi, sec] = [m[1], m[2], m[3], m[4], m[5], m[6] ?? '00'].map(Number) as [number, number, number, number, number, number];
+  const midnight = h === 0 && mi === 0 && sec === 0;
+  // Built and printed in UTC: the wall-clock parts come out exactly as written, with no zone or DST in between.
+  const at = new Date(Date.UTC(y, mo - 1, midnight ? d - 1 : d, h, mi));
+  const options: Intl.DateTimeFormatOptions = { timeZone: 'UTC', day: 'numeric', month: 'long' };
+  if (at.getUTCFullYear() !== now.getFullYear()) options.year = 'numeric';
+  if (!midnight) Object.assign(options, { hour: '2-digit', minute: '2-digit' });
+  return at.toLocaleString(locale, options);
+};
+
 /** A moment (a hold's expiry, a save) in the reader's own zone. */
 export const formatDateTime = (iso: string | null | undefined, locale: string): string => {
   if (!iso) return '';

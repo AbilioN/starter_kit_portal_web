@@ -75,8 +75,24 @@ export interface PortalEventPlan {
   sells_seats: boolean;
 }
 
+/**
+ * One function the business switched on for this event (docs/30 §3.3), in
+ * the order the server lists them. Clients draw the types they know and
+ * skip the rest.
+ */
+export interface PortalModule {
+  type: string;
+  editable: boolean;
+  /** `menu` only. */
+  state?: 'draft' | 'submitted' | 'approved';
+  closes_at?: string | null;
+}
+
 export interface PortalEventDetail extends PortalEventRow {
+  /** Kept by the server for clients built before `modules` (docs/30 §3.3). */
   can: { guests: boolean; seat: boolean; rearrange: boolean };
+  /** Absent on a server older than docs/30: then the tabs come from `can`. */
+  modules?: PortalModule[];
   structure: { version: number; document: PlanDocument } | null;
   plan: PortalEventPlan | null;
   seats: Record<string, PortalSeat>;

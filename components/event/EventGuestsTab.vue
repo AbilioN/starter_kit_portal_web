@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import GuestFormDialog from '~/components/event/GuestFormDialog.vue';
 import PasteGuestsDialog from '~/components/event/PasteGuestsDialog.vue';
+import type { EventMenuStore } from '~/composables/useEventMenu';
 import type { PortalEventStore } from '~/composables/usePortalEvent';
+import type { MenuOption } from '~/types/menu';
 import type { GuestDraft, PortalGuest } from '~/types/portal';
 import { TAG_ICON } from '~/utils/guestTags';
+import { dishGroups, guestDishLines, type GuestDishLine } from '~/utils/menu';
 import { seatIndex } from '~/utils/seating';
 
 /**
@@ -11,18 +14,55 @@ import { seatIndex } from '~/utils/seating';
  * paste a list, edit, delete, search. These are third parties' personal
  * data, and an allergy note is health data (docs/28 §9): the note is shown
  * only here, to the client who wrote it.
+ *
+ * When the menu is on and a course gives the guests a choice (a `per_guest`
+ * group with more than one dish picked, docs/30 §6), each guest shows their
+ * dish, marked "suggested" when nobody chose it, and the client may change
+ * it while the menu is open.
+ *
+ * `editable`: the guests module's (docs/30 §3.3); without it, `can.guests`.
+ * `seats`: false when seating is off, since every seat is then empty.
  */
-const props = defineProps<{ store: PortalEventStore }>();
+const props = withDefaults(
+  defineProps<{ store: PortalEventStore; editable?: boolean; menu?: EventMenuStore | null; seats?: boolean }>(),
+  { editable: undefined, menu: null, seats: true },
+);
 
 const { t } = useI18n();
 const toast = useToast();
 
 const detail = computed(() => props.store.detail.value!);
 const guests = computed(() => detail.value.guests);
-const editable = computed(() => detail.value.can.guests);
+const editable = computed(() => detail.value.can.guests && props.editable !== false);
 const seatedCount = computed(() => guests.value.filter(g => g.seat_id).length);
 const index = computed(() => seatIndex(detail.value.plan?.document));
 const labelOf = (seatId: string | null) => (seatId ? index.value.seats.get(seatId)?.label ?? seatId : '');
+
+/* ── dishes (docs/30 §4.5) ─────────────────────────────────────────────── */
+
+const menuView = computed(() => props.menu?.view.value ?? null);
+const showDishes = computed(() => !!menuView.value && dishGroups(menuView.value).length > 0);
+const dishEditable = computed(() => !!props.menu?.editable.value);
+const dishesOf = (guestId: string): GuestDishLine[] => (menuView.value ? guestDishLines(menuView.value, guestId) : []);
+/** Which guest's dish is being saved, so only that select spins. */
+const savingDish = ref<string | null>(null);
+
+/** The select's items: the picked dishes, and "back to the suggestion" once someone chose. */
+const dishItems = (line: GuestDishLine) => [
+  ...(line.option && !line.suggested ? [{ title: t('menu.dish.useSuggestion'), value: '' }] : []),
+  ...line.options.map((option: MenuOption) => ({ title: option.name, value: option.id })),
+];
+
+const changeDish = async (guestId: string, line: GuestDishLine, value: string | null) => {
+  if (!props.menu) return;
+  const optionId = value || null;
+  if (optionId === (line.suggested ? null : line.option?.id ?? null)) return;
+  savingDish.value = `${guestId}:${line.group.id}`;
+  const ok = await props.menu.setDish(guestId, line.group.id, optionId);
+  savingDish.value = null;
+  if (ok) toast.success(t('menu.dish.saved'));
+  else toast.error(props.menu.error.value ?? t('errors.generic'));
+};
 
 /* ── search ───────────────────────────────────────────────────────────── */
 
@@ -96,7 +136,7 @@ const removeGuest = async () => {
   <v-card elevation="0" border>
     <v-card-title class="d-flex align-center flex-wrap ga-2">
       <span class="text-subtitle-1 font-weight-bold">{{ t('guests.title') }}</span>
-      <v-chip size="small" variant="tonal" data-testid="guests-counter">{{ t('guests.counter', { guests: guests.length, seated: seatedCount }) }}</v-chip>
+      <v-chip size="small" variant="tonal" data-testid="guests-counter">{{ seats ? t('guests.counter', { guests: guests.length, seated: seatedCount }) : t('event.guestCount', { n: guests.length }, guests.length) }}</v-chip>
       <v-spacer />
       <template v-if="editable">
         <v-btn color="primary" variant="flat" prepend-icon="mdi-account-plus-outline" data-testid="guest-add" @click="openForm(null)">{{ t('guests.add') }}</v-btn>
@@ -125,11 +165,45 @@ const removeGuest = async () => {
           <v-icon v-else-if="guest.rsvp === 'no'" size="16" color="error" :title="t('guests.rsvp.no')">mdi-close-circle-outline</v-icon>
         </v-list-item-title>
         <v-list-item-subtitle>
-          <span v-if="guest.group_label">{{ guest.group_label }} · </span>
-          <span v-if="guest.seat_id" data-testid="guest-seat-label">{{ t('seating.seatLabel', { seat: labelOf(guest.seat_id) }) }}</span>
-          <span v-else>{{ t('seating.notSeated') }}</span>
+          <span v-if="guest.group_label">{{ guest.group_label }}</span>
+          <template v-if="seats">
+            <span v-if="guest.group_label"> · </span>
+            <span v-if="guest.seat_id" data-testid="guest-seat-label">{{ t('seating.seatLabel', { seat: labelOf(guest.seat_id) }) }}</span>
+            <span v-else>{{ t('seating.notSeated') }}</span>
+          </template>
           <div v-if="guest.allergy_note" class="text-caption text-error"><v-icon size="12">mdi-alert-outline</v-icon> {{ guest.allergy_note }}</div>
         </v-list-item-subtitle>
+        <div v-if="showDishes && dishesOf(guest.id).length" class="guest-dishes d-flex flex-wrap ga-2 mt-1">
+          <div
+            v-for="line in dishesOf(guest.id)"
+            :key="line.group.id"
+            class="guest-dish d-flex align-center ga-1"
+            data-testid="guest-dish"
+            :data-course="line.group.name"
+            :data-dish="line.option?.name ?? ''"
+            :data-suggested="line.suggested ? 'true' : 'false'"
+          >
+            <span class="text-caption text-medium-emphasis">{{ line.group.name }}:</span>
+            <v-select
+              v-if="dishEditable"
+              :model-value="line.suggested ? null : line.option?.id ?? null"
+              :items="dishItems(line)"
+              :placeholder="line.option?.name ?? ''"
+              :persistent-placeholder="true"
+              :loading="savingDish === `${guest.id}:${line.group.id}`"
+              :disabled="menu?.saving.value"
+              :aria-label="t('menu.dish.change', { course: line.group.name, name: guest.name })"
+              density="compact"
+              variant="outlined"
+              hide-details
+              class="guest-dish__select"
+              data-testid="guest-dish-select"
+              @update:model-value="(v: string | null) => changeDish(guest.id, line, v)"
+            />
+            <span v-else class="text-body-2" data-testid="guest-dish-name">{{ line.option?.name ?? '' }}</span>
+            <v-chip v-if="line.suggested" size="x-small" variant="tonal" data-testid="guest-dish-suggested">{{ t('menu.dish.suggested') }}</v-chip>
+          </div>
+        </div>
         <template v-if="editable" #append>
           <v-btn icon="mdi-pencil-outline" size="small" variant="text" :aria-label="t('guests.edit')" data-testid="guest-edit" @click="openForm(guest)" />
           <v-btn icon="mdi-delete-outline" size="small" variant="text" color="error" :aria-label="t('common.delete')" data-testid="guest-delete" @click="deleting = guest" />
@@ -156,3 +230,10 @@ const removeGuest = async () => {
     </v-dialog>
   </v-card>
 </template>
+
+<style scoped>
+.guest-dish__select {
+  min-width: 170px;
+  max-width: 260px;
+}
+</style>

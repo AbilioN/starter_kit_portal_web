@@ -18,7 +18,8 @@ import { seatIndex } from '~/utils/seating';
  * that takes guests off their seats is sent again only once the person has
  * seen who loses theirs; and a version conflict offers a reload.
  */
-const props = defineProps<{ store: PortalEventStore }>();
+/** `editable`: the plan module's (docs/30 §3.3); without it, `can.rearrange`. */
+const props = defineProps<{ store: PortalEventStore; editable?: boolean }>();
 
 const { t, locale } = useI18n();
 const catalogue = useElementTypes();
@@ -26,6 +27,7 @@ const catalogue = useElementTypes();
 const detail = computed(() => props.store.detail.value!);
 const plan = computed(() => detail.value.plan);
 const structure = computed(() => detail.value.structure?.document ?? null);
+const canRearrange = computed(() => detail.value.can.rearrange && props.editable !== false);
 
 const editing = ref(false);
 
@@ -122,7 +124,7 @@ const money = (value: string | number | null | undefined) => formatMoney(value, 
           </span>
           <v-spacer />
           <v-btn
-            v-if="detail.can.rearrange"
+            v-if="canRearrange"
             color="primary"
             variant="tonal"
             prepend-icon="mdi-pencil-ruler"

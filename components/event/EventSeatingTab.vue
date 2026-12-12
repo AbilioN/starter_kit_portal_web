@@ -14,7 +14,8 @@ import { parseSeatInput, portalSeatStates, SEAT_FILL, seatIndex } from '~/utils/
  * - tap a seat, then pick a guest for it (or empty it);
  * - per guest, "Seat…" and type the seat's label ("7 · 4", "C12").
  */
-const props = defineProps<{ store: PortalEventStore }>();
+/** `editable`: the seating module's (docs/30 §3.3); without it, `can.seat`. */
+const props = defineProps<{ store: PortalEventStore; editable?: boolean }>();
 
 const { t } = useI18n();
 const { smAndDown } = useDisplay();
@@ -26,7 +27,7 @@ const structure = computed(() => detail.value.structure?.document ?? null);
 const index = computed(() => seatIndex(plan.value?.document));
 const seats = computed(() => detail.value.seats);
 const guests = computed(() => detail.value.guests);
-const editable = computed(() => detail.value.can.seat);
+const editable = computed(() => detail.value.can.seat && props.editable !== false);
 const seatedCount = computed(() => guests.value.filter(g => g.seat_id).length);
 
 const labelOf = (seatId: string | null | undefined) => (seatId ? index.value.seats.get(seatId)?.label ?? seatId : '');

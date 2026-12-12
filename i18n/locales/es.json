@@ -163,8 +163,10 @@
     "tabs": {
       "plan": "Plano",
       "guests": "Invitados",
-      "seating": "Asientos"
-    }
+      "seating": "Asientos",
+      "menu": "Menú"
+    },
+    "noModules": "No hay nada que preparar para este evento en el portal."
   },
   "plan": {
     "zoomIn": "Acercar",
@@ -313,6 +315,97 @@
     "crm_unavailable": "No se puede contactar con la empresa ahora. Inténtalo de nuevo en un momento.",
     "crm_rejected": "La empresa no pudo aceptar esta solicitud. Inténtalo de nuevo más tarde.",
     "contact_linked": "Esta invitación ya está vinculada a otra cuenta.",
-    "account_linked": "Tu cuenta ya está vinculada a otro contacto de esta empresa. Pídeles que lo revisen."
+    "account_linked": "Tu cuenta ya está vinculada a otro contacto de esta empresa. Pídeles que lo revisen.",
+    "module_off": "Esta parte del evento ya no está disponible.",
+    "menu_locked": "El menú ya no se puede cambiar.",
+    "menu_incomplete": "El menú aún no está completo:"
+  },
+  "menu": {
+    "rule": {
+      "exactly": "Elige {n}",
+      "upTo": "Elige hasta {n}",
+      "between": "Elige de {min} a {max}"
+    },
+    "picked": "ninguno elegido | {n} elegido | {n} elegidos",
+    "perGuestHint": "Cada invitado recibe uno de los platos que elijas aquí.",
+    "extraPrice": "+{price} por persona",
+    "perPerson": "{price} por persona",
+    "allergensLabel": "Alérgenos",
+    "tags": {
+      "vegetarian": "Vegetariano",
+      "vegan": "Vegano",
+      "gluten_free": "Sin gluten",
+      "lactose_free": "Sin lactosa"
+    },
+    "allergens": {
+      "gluten": "Gluten",
+      "crustaceans": "Crustáceos",
+      "eggs": "Huevos",
+      "fish": "Pescado",
+      "peanuts": "Cacahuetes",
+      "soy": "Soja",
+      "milk": "Leche",
+      "nuts": "Frutos de cáscara",
+      "celery": "Apio",
+      "mustard": "Mostaza",
+      "sesame": "Sésamo",
+      "sulphites": "Sulfitos",
+      "lupin": "Altramuces",
+      "molluscs": "Moluscos"
+    },
+    "state": {
+      "draft": "Borrador",
+      "submitted": "Enviado, pendiente de aprobación",
+      "approved": "Aprobado"
+    },
+    "until": "Puedes cambiarlo hasta el {date}.",
+    "closedOn": "El plazo para cambios era el {date}.",
+    "readonly": {
+      "approved": "{business} aprobó este menú, así que ya no se puede cambiar aquí. Para cambiar algo, contacta con ellos.",
+      "deadline": "El plazo para cambios ha terminado. Para cambiar algo, contacta con {business}.",
+      "closed": "Este menú ya no se puede cambiar."
+    },
+    "waiting": "Enviado a {business} el {date}, pendiente de su aprobación. Aún puedes cambiarlo y volver a enviarlo.",
+    "noMenus": "{business} aún no ha ofrecido ningún menú para este evento.",
+    "choose": "Elige un menú",
+    "yours": "Tu menú",
+    "chosen": "Elegido",
+    "chooseThis": "Elegir este menú",
+    "coursesOf": "Platos del menú {menu}",
+    "children": {
+      "title": "Menú infantil",
+      "hint": "Los invitados marcados como niños comen este menú.",
+      "none": "Sin menú infantil: los niños comen el menú principal"
+    },
+    "unsaved": "Cambios sin guardar",
+    "discard": "Descartar cambios",
+    "send": "Enviar a {business}",
+    "saved": "Menú guardado.",
+    "sent": "Menú enviado a {business}.",
+    "conflictReloaded": "Otra persona cambió el menú mientras tanto. Se ha recargado: revísalo y vuelve a hacer tus cambios.",
+    "invalid": "Algunas elecciones no son válidas:",
+    "problems": {
+      "chooseMenu": "Elige un menú.",
+      "childMenu": "Ese menú infantil no está disponible.",
+      "group": "{group}: {rule}.",
+      "retired": "{group}: un plato que elegiste ya no está disponible. Elige otro.",
+      "menuRetired": "El menú que elegiste ya no está disponible. Elige otro."
+    },
+    "totals": {
+      "title": "Totales",
+      "adults": "Adultos",
+      "children": "Niños",
+      "counted": "Se cuenta a cada invitado que no ha rechazado.",
+      "none": "Aún no hay invitados contados.",
+      "total": "Total estimado",
+      "estimateNote": "Una estimación a partir de los precios del menú, no una factura: {business} confirma el importe final."
+    },
+    "dish": {
+      "suggested": "Sugerido",
+      "useSuggestion": "Usar la sugerencia",
+      "saved": "Plato guardado.",
+      "change": "{course} de {name}"
+    },
+    "retired": "Ya no disponible"
   }
 }

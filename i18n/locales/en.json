@@ -163,8 +163,10 @@
     "tabs": {
       "plan": "Plan",
       "guests": "Guests",
-      "seating": "Seating"
-    }
+      "seating": "Seating",
+      "menu": "Menu"
+    },
+    "noModules": "There is nothing to arrange for this event in the portal."
   },
   "plan": {
     "zoomIn": "Zoom in",
@@ -313,6 +315,97 @@
     "crm_unavailable": "The business cannot be reached right now. Please try again in a moment.",
     "crm_rejected": "The business could not take this request. Please try again later.",
     "contact_linked": "This invitation is already linked to another account.",
-    "account_linked": "Your account is already linked to another contact of this business. Ask them to check."
+    "account_linked": "Your account is already linked to another contact of this business. Ask them to check.",
+    "module_off": "This part of the event is no longer available.",
+    "menu_locked": "The menu can no longer be changed.",
+    "menu_incomplete": "The menu is not complete yet:"
+  },
+  "menu": {
+    "rule": {
+      "exactly": "Choose {n}",
+      "upTo": "Choose up to {n}",
+      "between": "Choose {min} to {max}"
+    },
+    "picked": "none picked | {n} picked | {n} picked",
+    "perGuestHint": "Each guest gets one of the dishes you pick here.",
+    "extraPrice": "+{price} per person",
+    "perPerson": "{price} per person",
+    "allergensLabel": "Allergens",
+    "tags": {
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "gluten_free": "Gluten-free",
+      "lactose_free": "Lactose-free"
+    },
+    "allergens": {
+      "gluten": "Gluten",
+      "crustaceans": "Crustaceans",
+      "eggs": "Eggs",
+      "fish": "Fish",
+      "peanuts": "Peanuts",
+      "soy": "Soy",
+      "milk": "Milk",
+      "nuts": "Tree nuts",
+      "celery": "Celery",
+      "mustard": "Mustard",
+      "sesame": "Sesame",
+      "sulphites": "Sulphites",
+      "lupin": "Lupin",
+      "molluscs": "Molluscs"
+    },
+    "state": {
+      "draft": "Draft",
+      "submitted": "Sent, waiting for approval",
+      "approved": "Approved"
+    },
+    "until": "You can change it until {date}.",
+    "closedOn": "The deadline for changes was {date}.",
+    "readonly": {
+      "approved": "{business} approved this menu, so it can no longer be changed here. To change something, contact them.",
+      "deadline": "The deadline for changes has passed. To change something, contact {business}.",
+      "closed": "This menu can no longer be changed."
+    },
+    "waiting": "Sent to {business} on {date}, waiting for their approval. You can still change it, and then send it again.",
+    "noMenus": "{business} has not offered a menu for this event yet.",
+    "choose": "Choose a menu",
+    "yours": "Your menu",
+    "chosen": "Chosen",
+    "chooseThis": "Choose this menu",
+    "coursesOf": "Courses of {menu}",
+    "children": {
+      "title": "Children's menu",
+      "hint": "Guests marked as children eat this menu.",
+      "none": "No children's menu: children eat the main menu"
+    },
+    "unsaved": "Unsaved changes",
+    "discard": "Discard changes",
+    "send": "Send to {business}",
+    "saved": "Menu saved.",
+    "sent": "Menu sent to {business}.",
+    "conflictReloaded": "Someone else changed the menu in the meantime. It was reloaded: check it and make your changes again.",
+    "invalid": "Some choices are not valid:",
+    "problems": {
+      "chooseMenu": "Choose a menu.",
+      "childMenu": "That children's menu is not available.",
+      "group": "{group}: {rule}.",
+      "retired": "{group}: a dish you picked is no longer offered. Choose another.",
+      "menuRetired": "The menu you chose is no longer offered. Choose another."
+    },
+    "totals": {
+      "title": "Totals",
+      "adults": "Adults",
+      "children": "Children",
+      "counted": "Every guest who has not declined is counted.",
+      "none": "No guests counted yet.",
+      "total": "Estimated total",
+      "estimateNote": "An estimate from the menu prices, not an invoice: {business} confirms the final amount."
+    },
+    "dish": {
+      "suggested": "Suggested",
+      "useSuggestion": "Use the suggestion",
+      "saved": "Dish saved.",
+      "change": "{course} for {name}"
+    },
+    "retired": "No longer offered"
   }
 }
