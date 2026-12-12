@@ -12,10 +12,10 @@ Needs the platform (`starter_kit_platform`, :8010) and the CRM
 
 ```bash
 npm install
-npm run dev            # http://localhost:3002
+npm run dev            # http://localhost:3005
 ```
 
-The port must be 3002: the platform's `CORS_ORIGINS` allows that origin only.
+The port must be 3005: the platform's `CORS_ORIGINS` allows that origin only.
 
 ## Test
 
@@ -35,7 +35,7 @@ Do not run `npm run build` while `npm run dev` is running: both use `.nuxt/`.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `PORT` | `3002` | Dev server port |
+| `PORT` | `3005` | Dev server port |
 | `NUXT_PUBLIC_PLATFORM_URL` | `http://localhost:8010` | The platform API |
 | `NUXT_PUBLIC_LOCAL_TENANT_QUERY` | `true` outside production | Append `?tenant=<subdomain>` to CRM calls (localhost has no tenant subdomain) |
 

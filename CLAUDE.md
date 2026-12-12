@@ -25,14 +25,14 @@ prefix; the signed-in account's `locale` wins over the browser) · Konva via
 vue-konva (`Konva` prefix: `<konva-stage>`). Shared state is `useState()`;
 there is no Pinia.
 
-## Port 3002, and why
+## Port 3005, and why
 
-`devServer.port` is **3002** (`PORT` overrides it). The platform's
+`devServer.port` is **3005** (`PORT` overrides it). The platform's
 `CORS_ORIGINS` and `PORTAL_WEB_URL` (invitation links) name
-`http://localhost:3002`, so a browser on any other origin is refused by the
-platform. 3001 was the first choice and is taken on this machine by another
-project's container. Changing the port means changing the platform's two
-variables too.
+`http://localhost:3005`, so a browser on any other origin is refused by the
+platform. 3005 is the owner's choice (2026-12-12; it was 3002, and 3001 is
+taken on this machine by another project's container). Changing the port
+means changing the platform's two variables too.
 
 ## Layers
 
@@ -170,7 +170,7 @@ A sold seat arrives as `{ taken: true }` and never names anyone.
 ## Commands
 
 ```bash
-npm run dev          # :3002
+npm run dev          # :3005
 npm run typecheck    # nuxi typecheck (vue-tsc); covers tests/ too
 npm run test:unit    # Vitest: token logic, seat labels, menu, payments, tabs, dates (tests/unit)
 npm run test:e2e     # Playwright in Docker against the real stack
@@ -184,11 +184,11 @@ copy of the repo. Never `NUXT_IGNORE_LOCK=1`.
 ## End-to-end tests
 
 Recipe and rules: `tests/e2e/README.md`. In short:
-- `scripts/e2e.sh` checks the portal (:3002), the CRM (:8006), the platform
+- `scripts/e2e.sh` checks the portal (:3005), the CRM (:8006), the platform
   (:8010) and Mailpit (:8025);
 - it resets the CRM's `e2e` tenant (`php artisan e2e:reset-tenant`);
 - it runs Playwright in Docker, with socat mirroring the four ports so the
-  page is served from `localhost:3002`. `--network host` does not work on
+  page is served from `localhost:3005`. `--network host` does not work on
   this machine.
 
 **The `e2e` tenant is shared** with the panel's and the Flutter app's

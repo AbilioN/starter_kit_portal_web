@@ -67,11 +67,11 @@ export default defineNuxtConfig({
     },
   },
 
-  // 3002 (docs/29 §2): the platform's CORS_ORIGINS and PORTAL_WEB_URL name
+  // 3005 (docs/29 §2, the owner's choice): the platform's CORS_ORIGINS and PORTAL_WEB_URL name
   // this origin, so a browser on another port is refused by the platform.
   // PORT overrides it.
   devServer: {
-    port: Number(process.env.PORT ?? 3002),
+    port: Number(process.env.PORT ?? 3005),
   },
 
   runtimeConfig: {

@@ -1,11 +1,11 @@
 # End-to-end tests
 
-Playwright against the real stack: this portal's dev server (:3002), the CRM
+Playwright against the real stack: this portal's dev server (:3005), the CRM
 (`starter_kit_backend`, :8006), the platform (`starter_kit_platform`, :8010)
 and its Mailpit (:8025). Modelled on `starter_kit_nuxt_admin/tests/e2e`.
 
 ```bash
-npm run dev                              # in another terminal, on :3002
+npm run dev                              # in another terminal, on :3005
 npm run test:e2e                         # everything
 npm run test:e2e -- client               # one file
 npx playwright show-report               # after a failure
@@ -13,7 +13,7 @@ npx playwright show-report               # after a failure
 
 `scripts/e2e.sh` checks the four services, rebuilds the CRM's `e2e` tenant
 (`php artisan e2e:reset-tenant`), and runs the browser in Docker with socat
-mirroring the four ports, so the page is served from `localhost:3002`: the
+mirroring the four ports, so the page is served from `localhost:3005`: the
 platform's `CORS_ORIGINS` names that origin and refuses any other.
 `--network host` does not work on this machine.
 

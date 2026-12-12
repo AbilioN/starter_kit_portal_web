@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs the customer portal's end-to-end tests (tests/e2e) against the running
-# local stack: the portal's dev server on :3002, the CRM on :8006, the
+# local stack: the portal's dev server on :3005, the CRM on :8006, the
 # platform on :8010 and Mailpit on :8025. Adapted from
 # starter_kit_nuxt_admin/scripts/e2e.sh.
 #
@@ -15,12 +15,12 @@
 #      new accounts under a unique address.
 #   2. Runs Playwright inside Docker (`--network host` does not work on this
 #      machine). socat mirrors the four ports into the container, so the page
-#      is served from localhost:3002 exactly as in a real browser: the
+#      is served from localhost:3005 exactly as in a real browser: the
 #      platform's CORS_ORIGINS names that origin, and any other one is refused.
 #
 # Environment:
 #   BACKEND_DIR  the backend checkout (default: ../starter_kit_backend)
-#   PORTAL_PORT  the portal's port (default: 3002)
+#   PORTAL_PORT  the portal's port (default: 3005)
 #   E2E_HOST     how the container reaches the host (default:
 #                host.docker.internal; on Linux without Docker Desktop try
 #                172.17.0.1)
@@ -31,7 +31,7 @@ set -euo pipefail
 
 PORTAL_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 BACKEND_DIR="${BACKEND_DIR:-$PORTAL_DIR/../starter_kit_backend}"
-PORTAL_PORT="${PORTAL_PORT:-3002}"
+PORTAL_PORT="${PORTAL_PORT:-3005}"
 CRM_PORT=8006
 PLATFORM_PORT=8010
 MAILPIT_PORT=8025
