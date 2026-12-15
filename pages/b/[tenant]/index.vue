@@ -7,7 +7,7 @@ import type { ProposalRow } from '~/types/proposals';
 
 /**
  * A business's home (docs/29 §5.7 `GET /home`): the server says which
- * sections to show and in what order (`events`, `proposals`). Known types
+ * sections to show and in what order (`events`, `proposals`, `messages`). Known types
  * are rendered; an unknown one is skipped, so the CRM can add a section
  * before this app learns to draw it.
  *
@@ -29,7 +29,7 @@ const proposals = ref<ProposalRow[]>([]);
 const loading = ref(true);
 const error = ref<string | null>(null);
 
-const KNOWN = ['events', 'proposals'];
+const KNOWN = ['events', 'proposals', 'messages'];
 const shown = computed(() => sections.value.filter(s => KNOWN.includes(s.type)));
 
 const load = async () => {
@@ -116,6 +116,24 @@ const prospect = computed(() => business.relationship.value === 'prospect');
             </v-list>
           </v-card>
           <v-card v-else elevation="0" border class="pa-6 text-center text-body-2 text-medium-emphasis">{{ t('proposals.none', { name: business.brand.value?.name ?? '' }) }}</v-card>
+        </template>
+
+        <!-- The conversation (root docs/36): everyone who reaches the business has one; the count is unread. -->
+        <template v-else-if="section.type === 'messages'">
+          <div class="d-flex align-center mb-2">
+            <h2 class="text-h6 font-weight-bold">{{ section.title || t('conversation.title') }}</h2>
+            <v-chip v-if="section.count" size="small" color="primary" variant="flat" class="ml-2" data-testid="home-messages-unread">{{ section.count }}</v-chip>
+          </div>
+          <v-card elevation="0" border :to="`${base}/messages`" data-testid="home-messages-open">
+            <div class="d-flex align-center pa-4 ga-3">
+              <v-icon>mdi-forum-outline</v-icon>
+              <div class="text-body-2">
+                {{ section.count ? t('conversation.homeUnread', { n: section.count }) : t('conversation.homeHint', { name: business.brand.value?.name ?? '' }) }}
+              </div>
+              <v-spacer />
+              <v-icon>mdi-chevron-right</v-icon>
+            </div>
+          </v-card>
         </template>
       </section>
 

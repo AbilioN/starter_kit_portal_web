@@ -200,12 +200,29 @@ A sold seat arrives as `{ taken: true }` and never names anyone.
   platform's businesses list until the link reads `client`.
 - Decline takes an optional reason (500 characters).
 
+## The conversation (root docs/36)
+
+- **Messages** (`pages/b/[tenant]/messages.vue`, `useConversation()`):
+  the thread with the business, from the person's first inquiry on, for a
+  prospect and a client alike. The home draws a `messages` section with the
+  unread count.
+- **Live through the business's own Pusher app** (`pusher-js`): `GET
+  /realtime` names the key and the person's channel, and a custom
+  authoriser asks the CRM to sign the subscription with the portal token
+  (`POST /broadcasting/auth`). Never point Pusher at another auth endpoint:
+  the CRM signs only this person's channel. The event is a signal; the
+  newest page is read again and merged by id.
+- **Without Pusher** (`driver: null`, or it cannot connect or subscribe)
+  the thread is read every 30 seconds, and the screen says so
+  (`data-mode` = `live` | `polling`).
+- What the business wrote is marked read only while the tab is visible.
+
 ## Commands
 
 ```bash
 npm run dev          # :3005
 npm run typecheck    # nuxi typecheck (vue-tsc); covers tests/ too
-npm run test:unit    # Vitest: token logic, seat labels, menu, payments, proposals, tabs, dates (tests/unit)
+npm run test:unit    # Vitest: token logic, seat labels, menu, payments, proposals, conversation, tabs, dates (tests/unit)
 npm run test:e2e     # Playwright in Docker against the real stack
 ```
 

@@ -111,7 +111,7 @@
       "client": "Your events, guests and seating with {name}.",
       "interested": "{name} has your message and will get back to you.",
       "ended": "Your access to {name} has ended.",
-      "prospect": "Read and answer the proposals {name} sends you."
+      "prospect": "Write to {name} and answer the proposals they send you."
     }
   },
   "business": {
@@ -453,9 +453,9 @@
     }
   },
   "prospect": {
-    "intro": "Here you can read and answer the proposals {name} sends you. Once you accept one, your event appears here too.",
+    "intro": "Here you can write to {name} and read and answer the proposals they send you. Once you accept one, your event appears here too.",
     "gateTitle": "Available once you are a client",
-    "gateBody": "{name} opens this part of the portal once you are their client. Until then, you can read and answer the proposals they send you."
+    "gateBody": "{name} opens this part of the portal once you are their client. Until then, you can write to them and read and answer the proposals they send you."
   },
   "proposals": {
     "title": "Proposals",
@@ -544,5 +544,18 @@
       "proposal_closed": "This proposal is no longer open: it was withdrawn, accepted or declined in the meantime.",
       "date_taken": "The date is no longer available; the business has been told. Nothing was signed."
     }
+  },
+  "conversation": {
+    "title": "Messages",
+    "homeHint": "Write to {name}. Their team answers here.",
+    "homeUnread": "New messages: {n}",
+    "older": "Earlier messages",
+    "empty": "No messages yet. Write to {name}: their team answers here.",
+    "placeholder": "Write a message…",
+    "send": "Send",
+    "sendHint": "Ctrl+Enter sends.",
+    "polling": "New messages appear within 30 seconds.",
+    "you": "You",
+    "read": "Read"
   }
 }

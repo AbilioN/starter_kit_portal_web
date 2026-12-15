@@ -6,6 +6,8 @@ import type { PlanConflict, PlanDocument, PlanElementType } from '~/types/plans'
 import type { MenuDef, MenuPhoto, MenuSaveBody, MenuView } from '~/types/menu';
 import type { Charge, ChargeTotals, ChargesView, PayResult, SimulatedOutcome } from '~/types/payments';
 import { safeImageUrl } from '~/utils/format';
+import { normaliseMessages } from '~/utils/conversation';
+import type { ConversationMessage, ConversationPage, RealtimeConfig } from '~/types/conversation';
 import {
   PROPOSAL_STATES,
   type AcceptResult, type ProposalAcceptance, type ProposalDetail, type ProposalEvent, type ProposalLine,
@@ -357,6 +359,36 @@ export class PortalService {
 
   async payCharge(tenant: string, eventId: string, chargeId: string, simulate: SimulatedOutcome): Promise<PayResult> {
     return normalisePayResult(await this.repository.payCharge(tenant, eventId, chargeId, simulate));
+  }
+
+  /* ── the conversation (root docs/36 §5). Prospects and clients alike. ── */
+
+  async messages(tenant: string, before?: string | null): Promise<ConversationPage> {
+    const answer = await this.repository.messages(tenant, before);
+    return {
+      data: normaliseMessages(answer?.data),
+      has_more: answer?.has_more === true,
+      unread: Number(answer?.unread ?? 0) || 0,
+    };
+  }
+
+  async sendMessage(tenant: string, body: string): Promise<ConversationMessage> {
+    const [message] = normaliseMessages([await this.repository.sendMessage(tenant, body)]);
+    if (!message) throw new Error('The message was sent but the answer was empty.');
+    return message;
+  }
+
+  async markMessagesRead(tenant: string): Promise<void> {
+    await this.repository.markMessagesRead(tenant);
+  }
+
+  async realtime(tenant: string): Promise<RealtimeConfig> {
+    const answer = await this.repository.realtime(tenant);
+    return answer?.driver === 'pusher' && answer.key && answer.channel ? answer : { driver: null };
+  }
+
+  broadcastAuth(tenant: string, socketId: string, channelName: string): Promise<{ auth: string }> {
+    return this.repository.broadcastAuth(tenant, socketId, channelName);
   }
 
   /* ── proposals (root docs/32 §5.2). Refusals are ApiErrors; useProposal reads their codes. ── */

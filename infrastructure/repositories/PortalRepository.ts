@@ -3,6 +3,7 @@ import type { MenuSaveBody, MenuView } from '~/types/menu';
 import type { ChargesView, PayResult, SimulatedOutcome } from '~/types/payments';
 import type { PlanDocument, PlanElementType } from '~/types/plans';
 import type { AcceptBody, ProposalDetail, ProposalRow, Relationship } from '~/types/proposals';
+import type { ConversationMessage, ConversationPage, RealtimeConfig } from '~/types/conversation';
 import type { GuestDraft, HomeSection, PortalEventDetail, PortalEventRow, PortalGuest, PortalMe } from '~/types/portal';
 
 /**
@@ -88,6 +89,29 @@ export class PortalRepository {
   }
 
   /* Proposals, which are also the contract (root docs/32 §5.2). A prospect reaches these and nothing else. */
+
+  /* ── the conversation (root docs/36 §5) ── */
+
+  messages(tenant: string, before?: string | null) {
+    return this.http.get<ConversationPage>(tenant, before ? `/messages?before=${seg(before)}` : '/messages');
+  }
+
+  sendMessage(tenant: string, body: string) {
+    return this.http.post<ConversationMessage>(tenant, '/messages', { body });
+  }
+
+  markMessagesRead(tenant: string) {
+    return this.http.post<{ unread: number }>(tenant, '/messages/read', {});
+  }
+
+  realtime(tenant: string) {
+    return this.http.get<RealtimeConfig>(tenant, '/realtime');
+  }
+
+  /** Pusher's signature for the person's own channel; the CRM refuses any other. */
+  broadcastAuth(tenant: string, socketId: string, channelName: string) {
+    return this.http.post<{ auth: string }>(tenant, '/broadcasting/auth', { socket_id: socketId, channel_name: channelName });
+  }
 
   proposals(tenant: string) {
     return this.http.get<ProposalRow[] | { proposals: ProposalRow[] }>(tenant, '/proposals');

@@ -111,7 +111,7 @@
       "client": "Tus eventos, invitados y asientos con {name}.",
       "interested": "{name} recibió tu mensaje y te responderá.",
       "ended": "Tu acceso a {name} ha finalizado.",
-      "prospect": "Lee y responde a las propuestas que te envía {name}."
+      "prospect": "Escribe a {name} y responde a las propuestas que te envía."
     }
   },
   "business": {
@@ -453,9 +453,9 @@
     }
   },
   "prospect": {
-    "intro": "Aquí puedes leer y responder a las propuestas que te envía {name}. Cuando aceptes una, tu evento también aparecerá aquí.",
+    "intro": "Aquí puedes escribir a {name} y leer y responder a las propuestas que te envía. Cuando aceptes una, tu evento también aparecerá aquí.",
     "gateTitle": "Disponible cuando seas cliente",
-    "gateBody": "{name} abre esta parte del portal cuando pasas a ser su cliente. Mientras tanto, puedes leer y responder a las propuestas que te envíe."
+    "gateBody": "{name} abre esta parte del portal cuando pasas a ser su cliente. Mientras tanto, puedes escribirle y leer y responder a las propuestas que te envíe."
   },
   "proposals": {
     "title": "Propuestas",
@@ -544,5 +544,18 @@
       "proposal_closed": "Esta propuesta ya no está abierta: se retiró, se aceptó o se rechazó mientras tanto.",
       "date_taken": "La fecha ya no está disponible; se ha avisado a la empresa. No se ha firmado nada."
     }
+  },
+  "conversation": {
+    "title": "Mensajes",
+    "homeHint": "Escribe a {name}. Su equipo responde aquí.",
+    "homeUnread": "Mensajes nuevos: {n}",
+    "older": "Mensajes anteriores",
+    "empty": "Aún no hay mensajes. Escribe a {name}: su equipo responde aquí.",
+    "placeholder": "Escribe un mensaje…",
+    "send": "Enviar",
+    "sendHint": "Ctrl+Enter envía.",
+    "polling": "Los mensajes nuevos aparecen en 30 segundos.",
+    "you": "Tú",
+    "read": "Leído"
   }
 }
